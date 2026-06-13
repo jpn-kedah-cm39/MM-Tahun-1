@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mathematics Year 1 · Matematik Tahun 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#6366F1; --brand-dark:#4338CA; --brand-2:#818CF8;
+  --brand-light:#C7D2FE; --brand-bg:#EEF2FF; --ink:#1E1B4B; --muted:#64748B;
+  --paper:#FFFFFF; --ok:#22C55E; --ok-bg:#DCFCE7; --no:#EF4444; --no-bg:#FEE2E2;
+  --amber:#F59E0B; --ring:#A5B4FC;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:'Nunito',system-ui,sans-serif; color:var(--ink); min-height:100vh;
+  background:linear-gradient(180deg,#DBEAFE 0%,#EEF2FF 38%,#F5F3FF 100%);
+  position:relative; overflow-x:hidden;
+}
+body::before{ content:"☀️"; position:fixed; top:10px; right:14px; font-size:42px; opacity:.85; z-index:0; }
+.awan{position:fixed; font-size:40px; opacity:.55; z-index:0; animation:apung 9s ease-in-out infinite;}
+.awan.a1{top:60px; left:-6px;} .awan.a2{top:130px; right:40px; animation-delay:2s;}
+@keyframes apung{0%,100%{transform:translateX(0)}50%{transform:translateX(16px)}}
+.wrap{position:relative; z-index:1; max-width:760px; margin:0 auto; padding:14px 14px 90px;}
+h1,h2,h3,.f{font-family:'Fredoka',system-ui,sans-serif;}
+.bm{font-size:.8em; font-style:italic; opacity:.78; font-weight:600;}
+.skrin{display:none; animation:masuk .25s ease;}
+.skrin.aktif{display:block;}
+@keyframes masuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Header */
+.topbar{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;}
+.btn-bunyi{font-size:22px; background:#fff; border:2px solid var(--brand-light); border-radius:14px;
+  width:48px; height:48px; cursor:pointer; box-shadow:0 2px 0 var(--brand-light);}
+.btn-balik{font-family:'Fredoka'; font-size:15px; background:#fff; border:2px solid var(--brand-light);
+  border-radius:14px; padding:10px 14px; cursor:pointer; color:var(--brand-dark); box-shadow:0 2px 0 var(--brand-light);}
+
+.hero{text-align:center; background:var(--paper); border:3px solid var(--brand-light);
+  border-radius:26px; padding:22px 18px; box-shadow:0 8px 24px rgba(99,102,241,.12);}
+.maskot{font-size:74px; display:inline-block; animation:lompat 1.8s ease-in-out infinite;}
+@keyframes lompat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-12px) rotate(3deg)}}
+.hero h1{margin:6px 0 2px; font-size:30px; color:var(--brand-dark); letter-spacing:.5px;}
+.hero .sub{color:var(--muted); font-weight:700; margin:0 0 4px; font-size:15px;}
+
+.menu{display:grid; gap:14px; margin-top:18px;}
+.menu-btn{display:flex; align-items:center; gap:14px; text-align:left; cursor:pointer;
+  font-family:'Fredoka'; font-size:19px; color:#fff; border:none; border-radius:22px; padding:18px 18px;
+  background:linear-gradient(135deg,var(--brand) 0%,var(--brand-2) 100%);
+  box-shadow:0 6px 0 var(--brand-dark); transition:transform .08s, box-shadow .08s;}
+.menu-btn:active{transform:translateY(4px); box-shadow:0 2px 0 var(--brand-dark);}
+.menu-btn.alt{background:linear-gradient(135deg,#10B981 0%,#34D399 100%); box-shadow:0 6px 0 #047857;}
+.menu-btn.alt2{background:linear-gradient(135deg,#F59E0B 0%,#FBBF24 100%); box-shadow:0 6px 0 #B45309; color:#3b2a00;}
+.menu-ic{font-size:30px;}
+.menu-sub{display:block; font-family:'Nunito'; font-weight:700; font-size:12.5px; opacity:.92;}
+
+.ibubapa{margin-top:18px; background:#fff; border:2px dashed var(--brand-light); border-radius:18px; padding:14px;
+  font-size:13.5px; color:var(--muted);}
+.ibubapa b{color:var(--brand-dark);}
+
+/* Pilih */
+.tajuk-skrin{font-family:'Fredoka'; font-size:22px; color:var(--brand-dark); margin:4px 0 12px; text-align:center;}
+.tema{background:#fff; border:2px solid var(--brand-light); border-radius:20px; margin-bottom:12px; overflow:hidden;}
+.tema-head{width:100%; display:flex; align-items:center; gap:12px; background:transparent; border:none;
+  padding:16px; cursor:pointer; font-family:'Fredoka'; font-size:18px; color:var(--brand-dark);}
+.tema-emoji{font-size:26px;} .tema-nama{flex:1; text-align:left;}
+.chev{transition:transform .2s; font-size:18px; color:var(--brand);}
+.tema-head.buka .chev{transform:rotate(180deg);}
+.tema-body{padding:0 14px 14px;}
+.unit-nama{font-weight:800; color:var(--muted); font-size:13px; margin:12px 2px 8px; text-transform:uppercase; letter-spacing:.4px;}
+.kad-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+.kad{position:relative; display:flex; flex-direction:column; align-items:center; gap:6px; cursor:pointer;
+  background:var(--brand-bg); border:2px solid transparent; border-radius:16px; padding:14px 8px;
+  font-family:'Nunito'; font-weight:800; color:var(--ink); transition:transform .08s;}
+.kad:active{transform:scale(.97);}
+.kad.pilih{border-color:var(--brand); background:#fff; box-shadow:0 0 0 3px var(--ring) inset;}
+.kad-ikon{font-size:30px;}
+.kad-tajuk{font-size:13px; text-align:center; line-height:1.2;}
+.kad-best{font-size:11px; color:var(--amber); font-weight:800;}
+.bar-mula{position:fixed; left:0; right:0; bottom:0; z-index:5; display:none; padding:12px;
+  background:linear-gradient(180deg,rgba(238,242,255,0),rgba(238,242,255,.95) 30%);}
+.bar-mula.show{display:block;}
+.bar-mula .inner{max-width:760px; margin:0 auto;}
+.btn-besar{width:100%; font-family:'Fredoka'; font-size:19px; color:#fff; border:none; border-radius:20px;
+  padding:18px; cursor:pointer; background:linear-gradient(135deg,var(--brand),var(--brand-2));
+  box-shadow:0 6px 0 var(--brand-dark);}
+.btn-besar:active{transform:translateY(4px); box-shadow:0 2px 0 var(--brand-dark);}
+
+/* Latihan */
+.lat-top{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:8px;}
+.lat-tajuk{font-family:'Fredoka'; font-size:16px; color:var(--brand-dark); flex:1; text-align:center;}
+.bintang-kira{font-family:'Fredoka'; color:var(--amber); font-size:18px; min-width:54px; text-align:right;}
+.prog{height:14px; background:#fff; border:2px solid var(--brand-light); border-radius:999px; overflow:hidden; margin-bottom:4px;}
+.prog-fill{height:100%; width:0; background:linear-gradient(90deg,var(--brand),var(--brand-2)); transition:width .3s;}
+.prog-teks{text-align:center; font-weight:800; color:var(--muted); font-size:12px; margin-bottom:10px;}
+.kad-soalan{background:#fff; border:3px solid var(--brand-light); border-radius:24px; padding:20px 16px;
+  box-shadow:0 8px 22px rgba(99,102,241,.1); min-height:230px;}
+.arahan{background:var(--brand-bg); color:var(--brand-dark); font-weight:800; font-size:12.5px;
+  border-radius:12px; padding:8px 12px; margin-bottom:14px; text-align:center;}
+.emoji-besar{font-size:60px; text-align:center; margin:6px 0 12px; line-height:1.1; word-break:break-word;}
+.soalan-teks{font-family:'Fredoka'; font-size:19px; text-align:center; margin:6px 4px 16px; line-height:1.35;}
+.kata-papar{font-family:'Fredoka'; font-size:30px; text-align:center; letter-spacing:2px; color:var(--brand-dark);
+  background:var(--brand-bg); border-radius:16px; padding:14px; margin:6px 0 14px;}
+.pilihan{display:grid; gap:12px;}
+.opsyen{font-family:'Fredoka'; font-size:18px; color:var(--ink); background:#fff; cursor:pointer;
+  border:2.5px solid var(--brand-light); border-radius:18px; padding:16px; transition:transform .08s;}
+.opsyen:active{transform:scale(.98);}
+.opsyen:disabled{opacity:1; cursor:default;}
+.opsyen.betul{background:var(--ok-bg); border-color:var(--ok); color:#166534;}
+.opsyen.salah{background:var(--no-bg); border-color:var(--no); color:#991B1B;}
+.maklum{min-height:26px; text-align:center; font-family:'Fredoka'; font-size:17px; margin:14px 0 6px;}
+.maklum.ok{color:var(--ok);} .maklum.no{color:var(--no);}
+.btn-next{width:100%; visibility:hidden; font-family:'Fredoka'; font-size:18px; color:#fff; border:none;
+  border-radius:18px; padding:16px; cursor:pointer; background:linear-gradient(135deg,#10B981,#34D399);
+  box-shadow:0 5px 0 #047857; margin-top:6px;}
+.btn-next:active{transform:translateY(3px); box-shadow:0 2px 0 #047857;}
+
+/* Padan */
+.padan-area{display:flex; gap:14px; justify-content:space-between;}
+.padan-kol{display:flex; flex-direction:column; gap:10px; flex:1;}
+.padan-item{font-family:'Fredoka'; font-size:17px; background:#fff; border:2.5px solid var(--brand-light);
+  border-radius:16px; padding:14px 8px; cursor:pointer; min-height:54px;}
+.padan-item.sel{border-color:var(--brand); box-shadow:0 0 0 3px var(--ring) inset;}
+.padan-item.match{background:var(--ok-bg); border-color:var(--ok); color:#166534; cursor:default;}
+.goyang{animation:goyang .4s;}
+@keyframes goyang{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+/* Susun */
+.susun-jawapan{display:flex; flex-wrap:wrap; gap:8px; min-height:56px; background:var(--brand-bg);
+  border:2px dashed var(--brand-light); border-radius:16px; padding:10px; margin-bottom:12px;}
+.susun-pool{display:flex; flex-wrap:wrap; gap:10px; justify-content:center;}
+.chip{font-family:'Fredoka'; font-size:16px; background:#fff; border:2.5px solid var(--brand-light);
+  border-radius:14px; padding:12px 14px; cursor:pointer;}
+.chip.guna{opacity:.35; cursor:default;}
+.chip.in{background:#fff; border-color:var(--brand-2);}
+.chip.betul{background:var(--ok-bg); border-color:var(--ok); color:#166534;}
+.mini-reset{display:block; margin:10px auto 0; background:#fff; border:2px solid var(--brand-light);
+  border-radius:12px; padding:8px 14px; font-weight:800; color:var(--muted); cursor:pointer;}
+
+/* Tamat */
+.tamat-kad{background:#fff; border:3px solid var(--brand-light); border-radius:28px; padding:26px 20px; text-align:center;
+  box-shadow:0 10px 28px rgba(99,102,241,.14);}
+.tamat-emoji{font-size:72px;}
+.tamat-tahap{font-family:'Fredoka'; font-size:25px; color:var(--brand-dark); margin:4px 0 10px;}
+.tamat-skor{font-family:'Fredoka'; font-size:40px; color:var(--brand);}
+.tamat-bintang{font-size:34px; letter-spacing:4px; margin:6px 0;}
+.tamat-best{font-weight:800; color:var(--muted); margin-top:4px;}
+.tamat-rekod{display:none; margin-top:10px; font-family:'Fredoka'; color:var(--amber); font-size:18px;}
+.tamat-btns{display:grid; gap:12px; margin-top:20px;}
+
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important; transition:none !important;}
+}
+@media (max-width:360px){ .kad-tajuk{font-size:12px;} .opsyen{font-size:16px;} }
+</style>
+</head>
+<body>
+
+<div class="awan a1">☁️</div><div class="awan a2">☁️</div>
+<div class="wrap">
+
+  <!-- ===== SKRIN MULA ===== -->
+  <section id="skrinMula" class="skrin aktif">
+    <div class="topbar">
+      <span style="font-family:'Fredoka';color:var(--brand-dark);font-weight:600;">🧮 Cikgu Kira</span>
+      <button class="btn-bunyi" data-bunyi type="button">🔊</button>
+    </div>
+    <div class="hero">
+      <span class="maskot">🧮</span>
+      <h1>Mathematics · <span class="bm">Matematik</span></h1>
+      <p class="sub">Year 1 · <span class="bm">Tahun 1</span> — KSSR (DLP)</p>
+    </div>
+    <div class="menu">
+      <button id="btnPilih" class="menu-btn" type="button">
+        <span class="menu-ic">📚</span>
+        <span>Choose Exercise <span class="bm">/ Pilih Latihan</span><span class="menu-sub">Pick topics by theme · <span class="bm">Pilih ikut tema</span></span></span>
+      </button>
+      <button id="btnModul" class="menu-btn alt" type="button">
+        <span class="menu-ic">📋</span>
+        <span>Module Review <span class="bm">/ Ulangkaji Modul</span><span class="menu-sub">10 random step-by-step sets · <span class="bm">10 set rawak</span></span></span>
+      </button>
+      <button id="btnPantas" class="menu-btn alt2" type="button">
+        <span class="menu-ic">⚡</span>
+        <span>Quick Practice <span class="bm">/ Latihan Pantas</span><span class="menu-sub">10 mixed questions · <span class="bm">10 soalan campur</span></span></span>
+      </button>
+    </div>
+    <div class="ibubapa">
+      <b>For parents <span class="bm">/ Untuk ibu &amp; bapa</span>:</b> Bilingual maths practice for DLP. Every question is auto-checked &mdash;
+      your child only taps, no typing. Progress &amp; best scores are saved on this device.
+      <br><span class="bm">Latihan dwibahasa. Setiap soalan disemak secara automatik; anak hanya perlu menekan jawapan. Rekod kemajuan disimpan dalam peranti ini.</span>
+    </div>
+  </section>
+
+  <!-- ===== SKRIN PILIH ===== -->
+  <section id="skrinPilih" class="skrin">
+    <div class="topbar">
+      <button class="btn-balik" data-menu type="button">‹ Menu</button>
+      <button class="btn-bunyi" data-bunyi type="button">🔊</button>
+    </div>
+    <h2 class="tajuk-skrin">Choose Exercise <span class="bm">/ Pilih Latihan</span></h2>
+    <div id="senaraiTema"></div>
+  </section>
+
+  <!-- ===== SKRIN LATIHAN ===== -->
+  <section id="skrinLatihan" class="skrin">
+    <div class="topbar">
+      <button class="btn-balik" data-menu type="button">‹ Menu</button>
+      <button class="btn-bunyi" data-bunyi type="button">🔊</button>
+    </div>
+    <div class="lat-top">
+      <span id="latTajuk" class="lat-tajuk"></span>
+      <span id="biTeks" class="bintang-kira">⭐ 0</span>
+    </div>
+    <div class="prog"><div id="progFill" class="prog-fill"></div></div>
+    <div id="progTeks" class="prog-teks">1 / 1</div>
+    <div class="kad-soalan">
+      <div id="soalanHost"></div>
+      <div id="maklum" class="maklum"></div>
+      <button id="btnSeterusnya" class="btn-next" type="button">Next <span class="bm">/ Seterusnya</span> ›</button>
+    </div>
+  </section>
+
+  <!-- ===== SKRIN TAMAT ===== -->
+  <section id="skrinTamat" class="skrin">
+    <div class="topbar"><span></span><button class="btn-bunyi" data-bunyi type="button">🔊</button></div>
+    <div class="tamat-kad">
+      <div id="tamatEmoji" class="tamat-emoji">🌟</div>
+      <div id="tamatTahap" class="tamat-tahap"></div>
+      <div id="tamatSkor" class="tamat-skor">0 / 0</div>
+      <div id="tamatBintang" class="tamat-bintang">☆☆☆</div>
+      <div id="tamatBest" class="tamat-best"></div>
+      <div id="tamatRekod" class="tamat-rekod">New record! 🎉 <span class="bm">/ Rekod baharu!</span></div>
+      <div class="tamat-btns">
+        <button id="btnCubaLagi" class="btn-besar" type="button">Try Again <span class="bm">/ Cuba Lagi</span></button>
+        <button class="menu-btn" data-menu type="button" style="justify-content:center;"><span>🏠 Menu</span></button>
+      </div>
+    </div>
+  </section>
+
+  <footer style="text-align:center;color:var(--muted);font-size:11.5px;margin-top:22px;line-height:1.5;">
+    Dibangunkan oleh Hafiz Husaini Harimanto<br>
+    Berdasarkan Buku Teks / DSKP KSSR Matematik Tahun 1
+  </footer>
+</div>
+
+<script>
+var DATA = [{"nama": "Numbers & Operations / Nombor & Operasi", "emoji": "🔢", "units": [{"nama": "Unit 1 · Numbers up to 100 / Nombor Hingga 100", "latihan": [{"id": "t1u1l1", "tajuk": "Many & Few · Equal / Banyak & Sedikit · Sama", "ikon": "⚖️", "arahan": "Compare the groups. / Bandingkan kumpulan.", "soalan": [{"kind": "teks", "teks": "Group A: 🍎🍎🍎🍎🍎  Group B: 🍎🍎 — Which group has MANY? / Kumpulan mana yang ada lebih BANYAK?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: ⭐⭐  Group B: ⭐⭐⭐⭐⭐ — Which group has FEW? / Kumpulan mana yang ada lebih SEDIKIT?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "em", "em": "🐤🐤🐤  🐤🐤🐤", "teks": "Are the two groups equal? / Adakah dua kumpulan ini sama banyak?", "pilihan": ["Equal / Sama banyak", "Not equal / Tidak sama"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🌸🌸🌸🌸  Group B: 🌸🌸 — Which has MORE? / Kumpulan mana yang LEBIH banyak?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐟🐟🐟  Group B: 🐟🐟🐟🐟🐟 — Which has LESS? / Kumpulan mana yang KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}]}, {"id": "t1u1l2", "tajuk": "Count 1 to 20 / Membilang 1 hingga 20", "ikon": "🔟", "arahan": "Count the objects. / Bilang objek.", "soalan": [{"kind": "em", "em": "🐢🐢🐢🐢", "teks": "How many turtles? / Berapa kura-kura?", "pilihan": ["4", "5", "3"], "jwp": 0}, {"kind": "em", "em": "⭐⭐⭐⭐⭐⭐⭐", "teks": "How many stars? / Berapa bintang?", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "em", "em": "🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇", "teks": "How many grapes? / Berapa anggur?", "pilihan": ["10", "11", "9"], "jwp": 0}, {"kind": "em", "em": "🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝", "teks": "How many bees? / Berapa lebah?", "pilihan": ["12", "13", "11"], "jwp": 0}, {"kind": "em", "em": "🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈", "teks": "How many balloons? / Berapa belon?", "pilihan": ["15", "16", "14"], "jwp": 0}, {"kind": "em", "em": "🐠🐠🐠🐠🐠🐠", "teks": "How many fish? / Berapa ikan?", "pilihan": ["6", "7", "5"], "jwp": 0}]}, {"id": "t1u1l3", "tajuk": "Count 21 to 100 / Membilang 21 hingga 100", "ikon": "💯", "arahan": "Read and count in tens and ones. / Baca dan bilang puluh dan sa.", "soalan": [{"kind": "teks", "teks": "Count by tens: 10, 20, 30, ___ / Bilang sepuluh-sepuluh: 10, 20, 30, ___", "pilihan": ["40", "35", "50"], "jwp": 0}, {"kind": "teks", "teks": "4 tens and 5 ones make ___ / 4 puluh dan 5 sa menjadi ___", "pilihan": ["45", "54", "9"], "jwp": 0}, {"kind": "teks", "teks": "Which number is after 79? / Nombor selepas 79?", "pilihan": ["80", "78", "90"], "jwp": 0}, {"kind": "teks", "teks": "Which is the biggest? / Yang mana paling besar?", "pilihan": ["100", "99", "90"], "jwp": 0}, {"kind": "kata", "kata": "60, 70, 80, _", "pilihan": ["90", "85", "100"], "jwp": 0, "teks": "Count by tens. / Bilang sepuluh-sepuluh."}, {"kind": "teks", "teks": "6 tens and 0 ones make ___ / 6 puluh dan 0 sa menjadi ___", "pilihan": ["60", "6", "16"], "jwp": 0}]}, {"id": "t1u1l4", "tajuk": "Number Names / Nama Nombor", "ikon": "🔤", "arahan": "Numbers in figures and words. / Nombor dalam angka dan perkataan.", "soalan": [{"kind": "teks", "teks": "Write 8 in words. / Tulis 8 dalam perkataan.", "pilihan": ["Eight / Lapan", "Eighteen / Lapan belas", "Eighty / Lapan puluh"], "jwp": 0}, {"kind": "teks", "teks": "Write 13 in words. / Tulis 13 dalam perkataan.", "pilihan": ["Thirteen / Tiga belas", "Thirty / Tiga puluh", "Three / Tiga"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'twenty'? / Nombor manakah 'dua puluh'?", "pilihan": ["20", "12", "2"], "jwp": 0}, {"kind": "padan", "teks": "Match the number to its word. / Padankan nombor dengan perkataan.", "pairs": [{"gambar": "5", "j": "Five / Lima"}, {"gambar": "9", "j": "Nine / Sembilan"}, {"gambar": "12", "j": "Twelve / Dua belas"}]}, {"kind": "teks", "teks": "Which number is 'zero'? / Nombor manakah 'sifar'?", "pilihan": ["0", "1", "10"], "jwp": 0}]}, {"id": "t1u1l5", "tajuk": "Number Combinations / Kombinasi Nombor", "ikon": "➕", "arahan": "Complete the number bond. / Lengkapkan kombinasi nombor.", "soalan": [{"kind": "teks", "teks": "8 is 7 and ___ / 8 ialah 7 dan ___", "pilihan": ["1", "2", "3"], "jwp": 0}, {"kind": "teks", "teks": "10 is 6 and ___ / 10 ialah 6 dan ___", "pilihan": ["4", "3", "5"], "jwp": 0}, {"kind": "teks", "teks": "9 is 5 and ___ / 9 ialah 5 dan ___", "pilihan": ["4", "3", "6"], "jwp": 0}, {"kind": "teks", "teks": "7 is 3 and ___ / 7 ialah 3 dan ___", "pilihan": ["4", "5", "3"], "jwp": 0}, {"kind": "teks", "teks": "6 is ___ and 2 / 6 ialah ___ dan 2", "pilihan": ["4", "3", "5"], "jwp": 0}]}, {"id": "t1u1l6", "tajuk": "Place Value & Digit Value / Nilai Tempat & Nilai Digit", "ikon": "🏠", "arahan": "Think about tens and ones. / Fikirkan puluh dan sa.", "soalan": [{"kind": "teks", "teks": "In 24, the digit 2 is in the ___ place. / Dalam 24, digit 2 berada di tempat ___.", "pilihan": ["Tens / Puluh", "Ones / Sa", "Hundreds / Ratus"], "jwp": 0}, {"kind": "teks", "teks": "What is the value of 4 in 47? / Apakah nilai digit 4 dalam 47?", "pilihan": ["40", "4", "7"], "jwp": 0}, {"kind": "teks", "teks": "In 36, the digit 6 is in the ___ place. / Dalam 36, digit 6 berada di tempat ___.", "pilihan": ["Ones / Sa", "Tens / Puluh", "Hundreds / Ratus"], "jwp": 0}, {"kind": "teks", "teks": "5 tens and 3 ones make ___ / 5 puluh dan 3 sa menjadi ___", "pilihan": ["53", "35", "8"], "jwp": 0}, {"kind": "teks", "teks": "What is the value of 8 in 81? / Apakah nilai digit 8 dalam 81?", "pilihan": ["80", "8", "1"], "jwp": 0}]}, {"id": "t1u1l7", "tajuk": "More/Less & Order / Lebih/Kurang & Tertib", "ikon": "🔢", "arahan": "Compare and arrange numbers. / Bandingkan dan susun nombor.", "soalan": [{"kind": "teks", "teks": "Which is MORE? 45 or 54 / Yang mana LEBIH?", "pilihan": ["54", "45"], "jwp": 0}, {"kind": "teks", "teks": "Which is LESS? 28 or 19 / Yang mana KURANG?", "pilihan": ["19", "28"], "jwp": 0}, {"kind": "susun", "kata": ["12", "23", "34", "45"], "teks": "Arrange in ascending order (smallest first). / Susun tertib menaik."}, {"kind": "susun", "kata": ["50", "40", "30", "20"], "teks": "Arrange in descending order (biggest first). / Susun tertib menurun."}, {"kind": "kata", "kata": "30, 40, _, 60", "pilihan": ["50", "45", "55"], "jwp": 0, "teks": "Find the missing number. / Cari nombor yang hilang."}]}, {"id": "t1u1l8", "tajuk": "Patterns, Estimate & Round / Pola, Anggar & Bundar", "ikon": "🧩", "arahan": "Continue, estimate and round. / Sambung, anggar dan bundarkan.", "soalan": [{"kind": "kata", "kata": "2, 4, 6, _", "pilihan": ["8", "7", "10"], "jwp": 0, "teks": "Add 2 each time. / Tambah 2 setiap kali."}, {"kind": "kata", "kata": "5, 10, 15, _", "pilihan": ["20", "25", "16"], "jwp": 0, "teks": "Add 5 each time. / Tambah 5 setiap kali."}, {"kind": "teks", "teks": "Round 38 to the nearest ten. / Bundarkan 38 ke puluh terdekat.", "pilihan": ["40", "30", "38"], "jwp": 0}, {"kind": "teks", "teks": "Round 52 to the nearest ten. / Bundarkan 52 ke puluh terdekat.", "pilihan": ["50", "60", "55"], "jwp": 0}, {"kind": "teks", "teks": "About how many? ⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐ / Lebih kurang berapa?", "pilihan": ["About 10 / Lebih kurang 10", "About 50 / Lebih kurang 50", "About 2 / Lebih kurang 2"], "jwp": 0}]}]}, {"nama": "Unit 2 · Addition & Subtraction / Tambah & Tolak", "latihan": [{"id": "t1u2l1", "tajuk": "Addition Facts / Fakta Tambah", "ikon": "➕", "arahan": "Add the numbers. / Tambahkan nombor.", "soalan": [{"kind": "teks", "teks": "3 + 4 = ?", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "teks", "teks": "5 + 2 = ?", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "teks", "teks": "6 + 3 = ?", "pilihan": ["9", "10", "8"], "jwp": 0}, {"kind": "teks", "teks": "4 + 4 = ?", "pilihan": ["8", "9", "7"], "jwp": 0}, {"kind": "teks", "teks": "7 + 2 = ?", "pilihan": ["9", "10", "8"], "jwp": 0}, {"kind": "teks", "teks": "2 + 8 = ?", "pilihan": ["10", "11", "9"], "jwp": 0}]}, {"id": "t1u2l2", "tajuk": "Add up to 100 / Tambah hingga 100", "ikon": "💯", "arahan": "Add the bigger numbers. / Tambah nombor besar.", "soalan": [{"kind": "teks", "teks": "10 + 5 = ?", "pilihan": ["15", "16", "14"], "jwp": 0}, {"kind": "teks", "teks": "20 + 30 = ?", "pilihan": ["50", "51", "49"], "jwp": 0}, {"kind": "teks", "teks": "14 + 5 = ?", "pilihan": ["19", "20", "18"], "jwp": 0}, {"kind": "teks", "teks": "40 + 40 = ?", "pilihan": ["80", "81", "79"], "jwp": 0}, {"kind": "teks", "teks": "25 + 4 = ?", "pilihan": ["29", "30", "28"], "jwp": 0}, {"kind": "teks", "teks": "33 + 6 = ?", "pilihan": ["39", "40", "38"], "jwp": 0}]}, {"id": "t1u2l3", "tajuk": "Subtraction Facts / Fakta Tolak", "ikon": "➖", "arahan": "Subtract the numbers. / Tolakkan nombor.", "soalan": [{"kind": "teks", "teks": "7 - 3 = ?", "pilihan": ["4", "5", "3"], "jwp": 0}, {"kind": "teks", "teks": "9 - 4 = ?", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "teks", "teks": "8 - 2 = ?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "teks", "teks": "10 - 6 = ?", "pilihan": ["4", "5", "3"], "jwp": 0}, {"kind": "teks", "teks": "6 - 1 = ?", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "teks", "teks": "5 - 5 = ?", "pilihan": ["0", "1", "2"], "jwp": 0}]}, {"id": "t1u2l4", "tajuk": "Subtract up to 100 / Tolak hingga 100", "ikon": "🧮", "arahan": "Subtract the bigger numbers. / Tolak nombor besar.", "soalan": [{"kind": "teks", "teks": "20 - 10 = ?", "pilihan": ["10", "11", "9"], "jwp": 0}, {"kind": "teks", "teks": "50 - 20 = ?", "pilihan": ["30", "31", "29"], "jwp": 0}, {"kind": "teks", "teks": "18 - 5 = ?", "pilihan": ["13", "14", "12"], "jwp": 0}, {"kind": "teks", "teks": "45 - 5 = ?", "pilihan": ["40", "41", "39"], "jwp": 0}, {"kind": "teks", "teks": "30 - 10 = ?", "pilihan": ["20", "21", "19"], "jwp": 0}, {"kind": "teks", "teks": "27 - 6 = ?", "pilihan": ["21", "22", "20"], "jwp": 0}]}, {"id": "t1u2l5", "tajuk": "Repeated Add & Subtract / Tambah & Tolak Berulang", "ikon": "🔁", "arahan": "Add or subtract the same number again. / Tambah atau tolak nombor yang sama secara berulang.", "soalan": [{"kind": "teks", "teks": "2 + 2 + 2 = ?", "pilihan": ["6", "4", "8"], "jwp": 0}, {"kind": "teks", "teks": "5 + 5 = ?", "pilihan": ["10", "15", "5"], "jwp": 0}, {"kind": "teks", "teks": "10 + 10 + 10 = ?", "pilihan": ["30", "20", "40"], "jwp": 0}, {"kind": "teks", "teks": "12 - 4 - 4 = ?", "pilihan": ["4", "8", "2"], "jwp": 0}, {"kind": "teks", "teks": "9 - 3 - 3 = ?", "pilihan": ["3", "6", "0"], "jwp": 0}, {"kind": "kata", "kata": "2, 4, 6, _", "pilihan": ["8", "7", "10"], "jwp": 0, "teks": "Repeated add 2. / Tambah berulang 2."}]}, {"id": "t1u2l6", "tajuk": "Word Problems / Masalah Cerita", "ikon": "📖", "arahan": "Read and solve. / Baca dan selesaikan.", "soalan": [{"kind": "teks", "teks": "Ali has 3 🍎. Mum gives 2 more. How many now? / Ali ada 3 epal. Emak beri 2 lagi. Berapa semua?", "pilihan": ["5", "4", "6"], "jwp": 0}, {"kind": "teks", "teks": "There are 8 🐤. 3 walk away. How many left? / Ada 8 anak ayam. 3 pergi. Berapa tinggal?", "pilihan": ["5", "4", "6"], "jwp": 0}, {"kind": "teks", "teks": "Siti has 6 🎈. 2 fly away. How many left? / Siti ada 6 belon. 2 terbang. Berapa tinggal?", "pilihan": ["4", "3", "5"], "jwp": 0}, {"kind": "teks", "teks": "4 red + 5 blue balls. How many balls? / 4 bola merah + 5 bola biru. Berapa semua?", "pilihan": ["9", "8", "10"], "jwp": 0}, {"kind": "teks", "teks": "10 sweets, eat 4. How many left? / 10 gula-gula, makan 4. Berapa tinggal?", "pilihan": ["6", "5", "7"], "jwp": 0}]}]}, {"nama": "Unit 3 · Fractions / Pecahan", "latihan": [{"id": "t1u3l1", "tajuk": "Recognise Fractions / Mengenal Pecahan", "ikon": "🍕", "arahan": "Equal parts: half and quarter. / Bahagian yang sama: separuh dan suku.", "soalan": [{"kind": "teks", "teks": "A shape is cut into 2 EQUAL parts. One part is ___ / Bentuk dibahagi 2 bahagian SAMA. Satu bahagian ialah ___", "pilihan": ["Half / Separuh", "Quarter / Suku", "Whole / Penuh"], "jwp": 0}, {"kind": "teks", "teks": "A shape is cut into 4 EQUAL parts. One part is a ___ / Bentuk dibahagi 4 bahagian SAMA. Satu bahagian ialah ___", "pilihan": ["Quarter / Suku", "Half / Separuh", "Whole / Penuh"], "jwp": 0}, {"kind": "teks", "teks": "Which shape is cut into EQUAL parts? / Bentuk mana yang dipotong kepada bahagian yang SAMA?", "pilihan": ["🍪 cut into 2 equal parts / dipotong 2 bahagian sama", "🍪 cut into 2 unequal parts / dipotong 2 bahagian tidak sama"], "jwp": 0}, {"kind": "teks", "teks": "How many quarters make one whole? / Berapa suku membentuk satu keseluruhan?", "pilihan": ["4", "2", "3"], "jwp": 0}, {"kind": "teks", "teks": "Two quarters is the same as ___ / Dua suku sama dengan ___", "pilihan": ["One half / Satu perdua", "One whole / Satu keseluruhan", "One quarter / Satu suku"], "jwp": 0}]}, {"id": "t1u3l2", "tajuk": "Name the Fraction / Namakan Pecahan", "ikon": "✏️", "arahan": "Use: one over two, one over four, two over four, three over four. / Guna: satu perdua, satu perempat, dua perempat, tiga perempat.", "soalan": [{"kind": "teks", "teks": "1 of 2 equal parts is shaded. What fraction? / 1 daripada 2 bahagian sama dilorek. Pecahan?", "pilihan": ["One over two / Satu perdua", "One over four / Satu perempat", "Three over four / Tiga perempat"], "jwp": 0}, {"kind": "teks", "teks": "1 of 4 equal parts is shaded. What fraction? / 1 daripada 4 bahagian sama dilorek. Pecahan?", "pilihan": ["One over four / Satu perempat", "One over two / Satu perdua", "Two over four / Dua perempat"], "jwp": 0}, {"kind": "teks", "teks": "2 of 4 equal parts are shaded. What fraction? / 2 daripada 4 bahagian sama dilorek. Pecahan?", "pilihan": ["Two over four / Dua perempat", "Three over four / Tiga perempat", "One over four / Satu perempat"], "jwp": 0}, {"kind": "teks", "teks": "3 of 4 equal parts are shaded. What fraction? / 3 daripada 4 bahagian sama dilorek. Pecahan?", "pilihan": ["Three over four / Tiga perempat", "Two over four / Dua perempat", "One over four / Satu perempat"], "jwp": 0}, {"kind": "teks", "teks": "'Three quarters' is the same as ___ / 'Tiga suku' sama dengan ___", "pilihan": ["Three over four / Tiga perempat", "One over four / Satu perempat", "One over two / Satu perdua"], "jwp": 0}]}, {"id": "t1u3l3", "tajuk": "Solve Problems / Selesaikan Masalah", "ikon": "🍉", "arahan": "Read and answer. / Baca dan jawab.", "soalan": [{"kind": "teks", "teks": "Yin Ling ate a quarter of the mooncake. What fraction did she eat? / Yin Ling makan suku daripada kuih bulan. Apakah pecahan yang dimakannya?", "pilihan": ["One over four / Satu perempat", "One over two / Satu perdua", "Three over four / Tiga perempat"], "jwp": 0}, {"kind": "teks", "teks": "A watermelon is split into 2 equal parts. Ravi gives 1 part away. What fraction is given? / Tembikai dibahagi kepada 2 bahagian sama. Ravi memberi 1 bahagian. Apakah pecahan yang diberi?", "pilihan": ["One over two / Satu perdua", "One over four / Satu perempat", "Two over four / Dua perempat"], "jwp": 0}, {"kind": "teks", "teks": "Rajan ate half of the naan. What fraction is LEFT? / Rajan makan separuh naan. Apakah pecahan yang TINGGAL?", "pilihan": ["One over two / Satu perdua", "One over four / Satu perempat", "Three over four / Tiga perempat"], "jwp": 0}, {"kind": "teks", "teks": "Kamal ate one over four of a roti canai. How many parts did he eat? / Kamal makan satu perempat roti canai. Berapa bahagian yang dimakan?", "pilihan": ["1 part / 1 bahagian", "2 parts / 2 bahagian", "4 parts / 4 bahagian"], "jwp": 0}]}]}, {"nama": "Unit 4 · Money / Wang", "latihan": [{"id": "t1u4l1", "tajuk": "Recognise Money / Mengenal Wang", "ikon": "🪙", "arahan": "Malaysian coins and notes. / Syiling dan wang kertas Malaysia.", "soalan": [{"kind": "teks", "teks": "Which is Malaysian money? / Yang mana wang Malaysia?", "pilihan": ["Ringgit & Sen", "Dollar & Cent", "Rupiah & Sen"], "jwp": 0}, {"kind": "teks", "teks": "RM means ___ / RM bermaksud ___", "pilihan": ["Ringgit Malaysia", "Sen", "Dollar"], "jwp": 0}, {"kind": "teks", "teks": "Which is a coin? / Yang mana syiling?", "pilihan": ["20 sen", "RM10 note / wang kertas RM10", "RM50 note / wang kertas RM50"], "jwp": 0}, {"kind": "teks", "teks": "Which is a note? / Yang mana wang kertas?", "pilihan": ["RM5", "5 sen", "50 sen"], "jwp": 0}, {"kind": "teks", "teks": "Which coin shows the hibiscus flower? / Syiling mana yang ada bunga raya?", "pilihan": ["50 sen", "RM10 note / wang kertas RM10", "RM5 note / wang kertas RM5"], "jwp": 0}]}, {"id": "t1u4l2", "tajuk": "Value of Money / Nilai Wang", "ikon": "💵", "arahan": "Find the value. / Cari nilai.", "soalan": [{"kind": "teks", "teks": "How many sen make RM1? / Berapa sen menjadi RM1?", "pilihan": ["100", "10", "50"], "jwp": 0}, {"kind": "teks", "teks": "20 sen + 20 sen = ___ sen", "pilihan": ["40", "30", "50"], "jwp": 0}, {"kind": "teks", "teks": "50 sen + 50 sen = ___ / 50 sen + 50 sen = ___", "pilihan": ["RM1", "50 sen", "RM2"], "jwp": 0}, {"kind": "teks", "teks": "RM5 + RM5 = RM ___", "pilihan": ["10", "9", "11"], "jwp": 0}, {"kind": "teks", "teks": "Which is MORE? RM2 or 90 sen / Yang mana LEBIH?", "pilihan": ["RM2", "90 sen"], "jwp": 0}]}, {"id": "t1u4l3", "tajuk": "Conversion of Money / Penukaran Wang", "ikon": "🔄", "arahan": "Change money to smaller pieces. / Tukar wang kepada nilai yang lebih kecil.", "soalan": [{"kind": "teks", "teks": "50 sen is the same as ___ / 50 sen sama dengan ___", "pilihan": ["20 sen + 20 sen + 10 sen", "20 sen + 20 sen", "10 sen + 10 sen"], "jwp": 0}, {"kind": "teks", "teks": "20 sen is the same as ___ / 20 sen sama dengan ___", "pilihan": ["10 sen + 10 sen", "20 sen + 20 sen", "5 sen + 5 sen"], "jwp": 0}, {"kind": "teks", "teks": "RM5 note is the same as ___ / Wang RM5 sama dengan ___", "pilihan": ["RM1 + RM1 + RM1 + RM1 + RM1", "RM1 + RM1", "RM10"], "jwp": 0}, {"kind": "teks", "teks": "Two 50 sen coins make ___ / Dua syiling 50 sen menjadi ___", "pilihan": ["RM1", "50 sen", "RM2"], "jwp": 0}]}, {"id": "t1u4l4", "tajuk": "Add, Subtract & Balance / Tambah, Tolak & Baki", "ikon": "🛒", "arahan": "Solve the money problem. / Selesaikan masalah wang.", "soalan": [{"kind": "teks", "teks": "30 sen + 35 sen = ___ sen", "pilihan": ["65", "60", "70"], "jwp": 0}, {"kind": "teks", "teks": "90 sen - 40 sen = ___ sen", "pilihan": ["50", "60", "40"], "jwp": 0}, {"kind": "teks", "teks": "RM3 + RM4 = RM ___", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "teks", "teks": "A pen costs RM2. You pay RM5. Balance? / Harga pen RM2. Bayar RM5. Berapa baki?", "pilihan": ["RM3", "RM2", "RM4"], "jwp": 0}, {"kind": "teks", "teks": "Buy 🍞 RM4 and 🥛 RM3. Total? / Beli roti RM4 dan susu RM3. Berapa jumlahnya?", "pilihan": ["RM7", "RM6", "RM8"], "jwp": 0}]}, {"id": "t1u4l5", "tajuk": "Save & Spend / Simpan & Belanja", "ikon": "💰", "arahan": "Good money habits. / Amalan wang yang baik.", "soalan": [{"kind": "teks", "teks": "Which is a GOOD habit? / Yang mana amalan yang BAIK?", "pilihan": ["Save money in a money box / Simpan wang dalam tabung", "Spend freely / Belanja sesuka hati", "Save less, spend more / Simpan sedikit, belanja banyak"], "jwp": 0}, {"kind": "teks", "teks": "Where can we keep our savings safe? / Di mana kita boleh menyimpan wang dengan selamat?", "pilihan": ["In the bank / Di bank", "On the floor / Di lantai", "In a toy / Dalam mainan"], "jwp": 0}, {"kind": "teks", "teks": "Pocket money and duit raya are ___ / Wang saku dan duit raya ialah ___", "pilihan": ["sources of money / sumber wang", "things to throw / barang dibuang", "food / makanan"], "jwp": 0}, {"kind": "teks", "teks": "Asri saves RM1 each day for 5 days. How much? / Asri menyimpan RM1 sehari selama 5 hari. Berapa jumlahnya?", "pilihan": ["RM5", "RM4", "RM6"], "jwp": 0}]}]}]}, {"nama": "Measurement & Geometry / Sukatan & Geometri", "emoji": "📏", "units": [{"nama": "Unit 5 · Time / Masa dan Waktu", "latihan": [{"id": "t2u5l1", "tajuk": "Times of Day / Waktu Sehari", "ikon": "🌅", "arahan": "When does it happen? / Bila ia berlaku?", "soalan": [{"kind": "em", "em": "🌅", "teks": "When does the rooster crow? / Bila ayam jantan berkokok?", "pilihan": ["Morning / Pagi", "Night / Malam", "Afternoon / Tengah hari"], "jwp": 0}, {"kind": "em", "em": "🌙", "teks": "When do we sleep? / Bila kita tidur?", "pilihan": ["Night / Malam", "Morning / Pagi", "Afternoon / Tengah hari"], "jwp": 0}, {"kind": "em", "em": "☀️", "teks": "When do we eat lunch? / Bila kita makan tengah hari?", "pilihan": ["Afternoon / Tengah hari", "Night / Malam", "Morning / Pagi"], "jwp": 0}, {"kind": "teks", "teks": "First we wake up, then we ___ / Kita bangun dahulu, kemudian kita ___", "pilihan": ["eat breakfast / makan pagi", "sleep / tidur", "dream / bermimpi"], "jwp": 0}]}, {"id": "t2u5l2", "tajuk": "The Clock / Muka Jam", "ikon": "🕐", "arahan": "Hands and parts of an hour. / Jarum jam dan pecahan jam.", "soalan": [{"kind": "teks", "teks": "The SHORT hand of a clock is the ___ / Jarum PENDEK ialah jarum ___", "pilihan": ["hour hand / jarum jam", "minute hand / jarum minit", "second hand / jarum saat"], "jwp": 0}, {"kind": "teks", "teks": "The LONG hand of a clock is the ___ / Jarum PANJANG ialah jarum ___", "pilihan": ["minute hand / jarum minit", "hour hand / jarum jam", "second hand / jarum saat"], "jwp": 0}, {"kind": "teks", "teks": "A QUARTER of an hour is what part of the clock? / Suku jam ialah pecahan yang mana?", "pilihan": ["One over four / Satu perempat", "One over two / Satu perdua", "Whole / Penuh"], "jwp": 0}, {"kind": "teks", "teks": "HALF an hour is what part of the clock? / Setengah jam ialah pecahan yang mana?", "pilihan": ["One over two / Satu perdua", "One over four / Satu perempat", "Three over four / Tiga perempat"], "jwp": 0}, {"kind": "teks", "teks": "THREE QUARTERS of an hour is what part? / Tiga suku jam ialah pecahan yang mana?", "pilihan": ["Three over four / Tiga perempat", "One over four / Satu perempat", "One over two / Satu perdua"], "jwp": 0}]}, {"id": "t2u5l3", "tajuk": "Tell the Time / Nyatakan Waktu", "ikon": "🕒", "arahan": "Read the clock. / Baca jam.", "soalan": [{"kind": "em", "em": "🕒", "teks": "What time is it? / Pukul berapa?", "pilihan": ["Three o'clock / Pukul tiga", "Four o'clock / Pukul empat", "Two o'clock / Pukul dua"], "jwp": 0}, {"kind": "em", "em": "🕘", "teks": "What time is it? / Pukul berapa?", "pilihan": ["Nine o'clock / Pukul sembilan", "Six o'clock / Pukul enam", "Twelve o'clock / Pukul dua belas"], "jwp": 0}, {"kind": "em", "em": "🕧", "teks": "What time is it? / Pukul berapa?", "pilihan": ["Half past twelve / Pukul dua belas setengah", "Twelve o'clock / Pukul dua belas", "Half past one / Pukul satu setengah"], "jwp": 0}, {"kind": "em", "em": "🕝", "teks": "What time is it? / Pukul berapa?", "pilihan": ["Half past two / Pukul dua setengah", "Two o'clock / Pukul dua", "Half past three / Pukul tiga setengah"], "jwp": 0}, {"kind": "teks", "teks": "The minute hand points to 3. It is ___ / Jarum minit menunjuk ke 3. Waktu ialah ___", "pilihan": ["Quarter past / Suku jam lepas", "Half past / Setengah jam lepas", "O'clock / Tepat"], "jwp": 0}]}, {"id": "t2u5l4", "tajuk": "Days of the Week / Hari Seminggu", "ikon": "📅", "arahan": "Learn the days. / Belajar nama hari.", "soalan": [{"kind": "teks", "teks": "How many days are in a week? / Berapa hari dalam seminggu?", "pilihan": ["7", "5", "10"], "jwp": 0}, {"kind": "teks", "teks": "What day comes AFTER Monday? / Hari selepas Isnin?", "pilihan": ["Tuesday / Selasa", "Sunday / Ahad", "Friday / Jumaat"], "jwp": 0}, {"kind": "teks", "teks": "What day comes BEFORE Sunday? / Hari sebelum Ahad?", "pilihan": ["Saturday / Sabtu", "Monday / Isnin", "Tuesday / Selasa"], "jwp": 0}, {"kind": "teks", "teks": "Today is Thursday. The day after will be ___ / Hari ini Khamis. Esok ialah ___", "pilihan": ["Friday / Jumaat", "Wednesday / Rabu", "Saturday / Sabtu"], "jwp": 0}, {"kind": "susun", "kata": ["Monday / Isnin", "Tuesday / Selasa", "Wednesday / Rabu", "Thursday / Khamis"], "teks": "Arrange the days in order. / Susun hari mengikut tertib."}]}, {"id": "t2u5l5", "tajuk": "Months of the Year / Bulan Setahun", "ikon": "🗓️", "arahan": "Learn the months. / Belajar nama bulan.", "soalan": [{"kind": "teks", "teks": "How many months are in a year? / Berapa bulan dalam setahun?", "pilihan": ["12", "10", "7"], "jwp": 0}, {"kind": "teks", "teks": "Which is the FIRST month? / Bulan pertama?", "pilihan": ["January / Januari", "March / Mac", "June / Jun"], "jwp": 0}, {"kind": "teks", "teks": "Which month comes AFTER April? / Bulan selepas April?", "pilihan": ["May / Mei", "March / Mac", "August / Ogos"], "jwp": 0}, {"kind": "teks", "teks": "Which month comes BEFORE August? / Bulan sebelum Ogos?", "pilihan": ["July / Julai", "September / September", "June / Jun"], "jwp": 0}, {"kind": "susun", "kata": ["January / Januari", "February / Februari", "March / Mac", "April / April"], "teks": "Arrange the months in order. / Susun bulan mengikut tertib."}]}]}, {"nama": "Unit 6 · Length, Mass & Volume / Panjang, Jisim & Isi Padu", "latihan": [{"id": "t2u6l1", "tajuk": "Length / Panjang", "ikon": "📐", "arahan": "Long, short, tall, near, far. / Panjang, pendek, tinggi, dekat, jauh.", "soalan": [{"kind": "teks", "teks": "Which is LONGER? 📏 ruler or 🩹 plaster / Yang mana lebih PANJANG?", "pilihan": ["Ruler / Pembaris", "Plaster / Plaster"], "jwp": 0}, {"kind": "teks", "teks": "Which is SHORTER? ✏️ pencil or 🖍️ crayon / Yang mana lebih PENDEK?", "pilihan": ["Crayon / Krayon", "Pencil / Pensel"], "jwp": 0}, {"kind": "teks", "teks": "Which is TALLER? 🌳 tree or 🌷 flower / Yang mana lebih TINGGI?", "pilihan": ["Tree / Pokok", "Flower / Bunga"], "jwp": 0}, {"kind": "teks", "teks": "Kim is small, Hadi is big. Who is TALLER? / Kim kecil, Hadi besar. Siapa lebih TINGGI?", "pilihan": ["Hadi", "Kim"], "jwp": 0}, {"kind": "teks", "teks": "The brush is longer than the pencil. So the pencil is ___ / Berus lebih panjang daripada pensel. Jadi pensel ___", "pilihan": ["shorter / lebih pendek", "longer / lebih panjang", "taller / lebih tinggi"], "jwp": 0}]}, {"id": "t2u6l2", "tajuk": "Mass / Jisim", "ikon": "⚖️", "arahan": "Light, heavy, lighter, heavier. / Ringan, berat, lebih ringan, lebih berat.", "soalan": [{"kind": "teks", "teks": "Which is HEAVIER? 🐘 elephant or 🐭 mouse / Yang mana lebih BERAT?", "pilihan": ["Elephant / Gajah", "Mouse / Tikus"], "jwp": 0}, {"kind": "teks", "teks": "Which is LIGHTER? 🪶 feather or 🪨 rock / Yang mana lebih RINGAN?", "pilihan": ["Feather / Bulu", "Rock / Batu"], "jwp": 0}, {"kind": "teks", "teks": "Which is HEAVIER? 🍉 watermelon or 🍓 strawberry / Yang mana lebih BERAT?", "pilihan": ["Watermelon / Tembikai", "Strawberry / Strawberi"], "jwp": 0}, {"kind": "teks", "teks": "On a balance, the lower side is ___ / Pada alat penimbang, bahagian yang turun ialah ___", "pilihan": ["heavier / lebih berat", "lighter / lebih ringan", "equal / sama"], "jwp": 0}, {"kind": "teks", "teks": "A papaya balances 4 tomatoes. The papaya is ___ than 1 tomato. / Betik seimbang dengan 4 tomato. Jadi betik ___ daripada 1 tomato.", "pilihan": ["heavier / lebih berat", "lighter / lebih ringan", "equal / sama"], "jwp": 0}]}, {"id": "t2u6l3", "tajuk": "Volume of Liquid / Isi Padu Cecair", "ikon": "🥤", "arahan": "A lot, a little, full, more, less. / Banyak, sedikit, penuh, lebih, kurang.", "soalan": [{"kind": "teks", "teks": "A big jug has ___ water. / Jag yang besar mengandungi ___ air.", "pilihan": ["a lot / banyak", "a little / sedikit"], "jwp": 0}, {"kind": "teks", "teks": "Which holds MORE water? 🪣 pail or 🥤 cup / Yang mana muat lebih banyak AIR?", "pilihan": ["Pail / Baldi", "Cup / Cawan"], "jwp": 0}, {"kind": "teks", "teks": "Which holds LESS? 🥄 spoon or 🍶 bottle / Yang mana muat lebih SEDIKIT?", "pilihan": ["Spoon / Sudu", "Bottle / Botol"], "jwp": 0}, {"kind": "teks", "teks": "One jug fills 5 glasses. One teapot fills 3 glasses. Which holds MORE? / Satu jag mengisi 5 gelas. Satu teko mengisi 3 gelas. Yang mana muat LEBIH banyak?", "pilihan": ["Jug / Jag", "Teapot / Teko"], "jwp": 0}, {"kind": "teks", "teks": "A glass filled to the top is ___ / Gelas yang diisi hingga ke atas ialah ___", "pilihan": ["full / penuh", "half / separuh", "empty / kosong"], "jwp": 0}]}]}, {"nama": "Unit 7 · Shapes / Bentuk", "latihan": [{"id": "t2u7l1", "tajuk": "3D Shapes / Bentuk 3D", "ikon": "📦", "arahan": "Name the 3-D shape. / Namakan bentuk 3D.", "soalan": [{"kind": "em", "em": "⚽", "teks": "What 3-D shape is this? / Apakah bentuk 3D ini?", "pilihan": ["Sphere / Sfera", "Cube / Kubus", "Cone / Kon"], "jwp": 0}, {"kind": "em", "em": "🎲", "teks": "What 3-D shape is this? / Apakah bentuk 3D ini?", "pilihan": ["Cube / Kubus", "Sphere / Sfera", "Cylinder / Silinder"], "jwp": 0}, {"kind": "em", "em": "📦", "teks": "What 3-D shape is this? / Apakah bentuk 3D ini?", "pilihan": ["Cuboid / Kuboid", "Cone / Kon", "Sphere / Sfera"], "jwp": 0}, {"kind": "em", "em": "🍦", "teks": "An ice-cream cone is a ___ / Kon aiskrim berbentuk ___", "pilihan": ["Cone / Kon", "Cube / Kubus", "Cuboid / Kuboid"], "jwp": 0}, {"kind": "em", "em": "🥫", "teks": "A tin is a ___ / Tin berbentuk ___", "pilihan": ["Cylinder / Silinder", "Cube / Kubus", "Sphere / Sfera"], "jwp": 0}]}, {"id": "t2u7l2", "tajuk": "Properties of 3D Shapes / Ciri Bentuk 3D", "ikon": "🔷", "arahan": "Faces, edges, vertices. / Permukaan, sisi, bucu.", "soalan": [{"kind": "teks", "teks": "A sphere ⚽ has a ___ / Sfera ⚽ mempunyai ___", "pilihan": ["curved face / permukaan melengkung", "flat face / permukaan rata", "straight edge / sisi lurus"], "jwp": 0}, {"kind": "teks", "teks": "A cube 🎲 has how many flat faces? / Kubus 🎲 ada berapa permukaan rata?", "pilihan": ["6", "4", "2"], "jwp": 0}, {"kind": "teks", "teks": "A cylinder 🥫 has ___ flat faces. / Silinder 🥫 ada ___ permukaan rata.", "pilihan": ["2", "1", "6"], "jwp": 0}, {"kind": "teks", "teks": "Where two edges meet is a ___ / Tempat dua sisi bertemu ialah ___", "pilihan": ["vertex / bucu", "face / permukaan", "curve / lengkung"], "jwp": 0}, {"kind": "teks", "teks": "Which shape can ROLL? / Bentuk mana yang boleh bergolek?", "pilihan": ["Sphere / Sfera", "Cube / Kubus", "Cuboid / Kuboid"], "jwp": 0}]}, {"id": "t2u7l3", "tajuk": "2D Shapes / Bentuk 2D", "ikon": "🔺", "arahan": "Name the 2-D shape and its sides. / Namakan bentuk 2D dan sisinya.", "soalan": [{"kind": "em", "em": "🔺", "teks": "What 2-D shape is this? / Apakah bentuk 2D ini?", "pilihan": ["Triangle / Segitiga", "Circle / Bulatan", "Square / Segi empat sama"], "jwp": 0}, {"kind": "em", "em": "🔵", "teks": "What 2-D shape is this? / Apakah bentuk 2D ini?", "pilihan": ["Circle / Bulatan", "Triangle / Segitiga", "Square / Segi empat sama"], "jwp": 0}, {"kind": "em", "em": "🟥", "teks": "What 2-D shape is this? / Apakah bentuk 2D ini?", "pilihan": ["Square / Segi empat sama", "Circle / Bulatan", "Triangle / Segitiga"], "jwp": 0}, {"kind": "teks", "teks": "How many straight sides does a triangle have? / Berapa sisi lurus segitiga?", "pilihan": ["3", "4", "2"], "jwp": 0}, {"kind": "teks", "teks": "A circle has how many curved sides? / Bulatan ada berapa sisi melengkung?", "pilihan": ["1", "3", "4"], "jwp": 0}]}, {"id": "t2u7l4", "tajuk": "Patterns & Models / Pola & Model", "ikon": "🎨", "arahan": "Match and continue. / Padan dan sambung.", "soalan": [{"kind": "padan", "teks": "Match the 2-D shape to its name. / Padankan bentuk 2D dengan nama.", "pairs": [{"gambar": "🔺", "j": "Triangle / Segitiga"}, {"gambar": "🔵", "j": "Circle / Bulatan"}, {"gambar": "🟥", "j": "Square / Segi empat sama"}]}, {"kind": "kata", "kata": "🔺 🔵 🔺 🔵 🔺 _", "pilihan": ["🔵", "🔺", "🟥"], "jwp": 0, "teks": "Continue the pattern. / Sambung pola."}, {"kind": "kata", "kata": "🟥 🟥 🔵 🟥 🟥 _", "pilihan": ["🔵", "🟥", "🔺"], "jwp": 0, "teks": "Continue the pattern. / Sambung pola."}, {"kind": "padan", "teks": "Match the 3-D shape to its name. / Padankan bentuk 3D dengan nama.", "pairs": [{"gambar": "⚽", "j": "Sphere / Sfera"}, {"gambar": "🎲", "j": "Cube / Kubus"}, {"gambar": "🥫", "j": "Cylinder / Silinder"}]}, {"kind": "teks", "teks": "Raju builds a cube frame with straws. How many straws? / Raju membina rangka kubus menggunakan straw. Berapa batang straw diperlukan?", "pilihan": ["12", "8", "6"], "jwp": 0}]}]}]}, {"nama": "Statistics / Statistik", "emoji": "📊", "units": [{"nama": "Unit 8 · Data / Data", "latihan": [{"id": "t3u8l1", "tajuk": "Collect & Sort / Kumpul & Kelaskan", "ikon": "🗂️", "arahan": "Sort, tally and count. / Kelaskan, buat turus dan bilang.", "soalan": [{"kind": "teks", "teks": "Sort by type: 🍎🍎🍌🍎 — How many apples? / Kelaskan ikut jenis. Berapa epal?", "pilihan": ["3", "2", "4"], "jwp": 0}, {"kind": "teks", "teks": "Which animal has FOUR legs? / Haiwan mana yang ada EMPAT kaki?", "pilihan": ["Cat / Kucing", "Bird / Burung", "Snake / Ular"], "jwp": 0}, {"kind": "teks", "teks": "Which animal has NO legs? / Haiwan mana yang TIADA kaki?", "pilihan": ["Snake / Ular", "Duck / Itik", "Horse / Kuda"], "jwp": 0}, {"kind": "teks", "teks": "Tally |||| | shows how many? / Turus |||| | menunjukkan berapa?", "pilihan": ["6", "5", "4"], "jwp": 0}, {"kind": "teks", "teks": "🐤🐤🐤  🐟🐟 — Which group has MORE? / Kumpulan mana yang LEBIH banyak?", "pilihan": ["Chicks / Anak ayam", "Fish / Ikan"], "jwp": 0}]}, {"id": "t3u8l2", "tajuk": "Pictographs / Piktograf", "ikon": "📊", "arahan": "1 picture = 1 thing. / 1 gambar = 1 benda.", "soalan": [{"kind": "teks", "teks": "🌼 = 1 plant. 🌼🌼🌼 means how many? / 🌼 = 1 pokok. 🌼🌼🌼 mewakili berapa?", "pilihan": ["3", "1", "5"], "jwp": 0}, {"kind": "teks", "teks": "Roses 🌹🌹🌹🌹🌹, Orchids 🌸🌸🌸 — Which has MORE? / Yang mana LEBIH banyak?", "pilihan": ["Roses / Ros", "Orchids / Orkid"], "jwp": 0}, {"kind": "teks", "teks": "Hibiscus 🌺🌺🌺🌺🌺🌺🌺🌺, Jasmine 🌼🌼🌼 — Which has the MOST? / Yang mana PALING banyak?", "pilihan": ["Hibiscus / Bunga raya", "Jasmine / Melur"], "jwp": 0}, {"kind": "teks", "teks": "📕 = 1 book. Zura 6, Maria 8 — Who read MORE? / Siapa membaca LEBIH banyak?", "pilihan": ["Maria", "Zura"], "jwp": 0}]}, {"id": "t3u8l3", "tajuk": "Solve Problems / Selesaikan Masalah", "ikon": "🧠", "arahan": "Read the data and answer. / Baca data dan jawab.", "soalan": [{"kind": "teks", "teks": "Monday 2🌟, Tuesday 4🌟 — How many MORE on Tuesday? / Berapa LEBIH banyak pada hari Selasa?", "pilihan": ["2", "1", "3"], "jwp": 0}, {"kind": "teks", "teks": "Teacher 5, Doctor 7, Lawyer 3 — Which is the MOST favoured? / Yang mana PALING digemari?", "pilihan": ["Doctor / Doktor", "Teacher / Cikgu", "Lawyer / Peguam"], "jwp": 0}, {"kind": "teks", "teks": "Teacher 5, Doctor 7, Lawyer 3 — Which is the LEAST favoured? / Yang mana PALING kurang digemari?", "pilihan": ["Lawyer / Peguam", "Doctor / Doktor", "Teacher / Cikgu"], "jwp": 0}, {"kind": "susun", "kata": ["3", "5", "7", "9"], "teks": "Arrange the number of books in ascending order. / Susun bilangan buku tertib menaik."}]}]}]}];
+var MODUL_SETS = [[{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: ⚽⚽⚽  Group B: ⚽⚽⚽⚽⚽ — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: ⭐⭐  Group B: ⭐⭐⭐⭐⭐⭐⭐ — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐤🐤🐤  Group B: 🐤🐤🐤 — They are ___ / Mereka ___", "pilihan": ["Equal / Sama banyak", "More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "⚽⚽⚽⚽⚽⚽", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "em", "em": "🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎", "teks": "How many? / Berapa?", "pilihan": ["10", "11", "9"], "jwp": 0}, {"kind": "em", "em": "🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝", "teks": "How many? / Berapa?", "pilihan": ["10", "11", "9"], "jwp": 0}, {"kind": "em", "em": "🐝🐝🐝🐝🐝🐝🐝🐝", "teks": "How many? / Berapa?", "pilihan": ["8", "9", "7"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Write 15 in words. / Tulis 15 dalam perkataan.", "pilihan": ["Fifteen / Lima belas", "Fifty / Lima puluh", "Five / Lima"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'ten'? / Nombor manakah 'sepuluh'?", "pilihan": ["10", "1", "100"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'nineteen'? / Nombor manakah 'sembilan belas'?", "pilihan": ["19", "90", "9"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "9 is 4 and ___ / 9 ialah 4 dan ___", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "teks", "teks": "10 is 5 and ___ / 10 ialah 5 dan ___", "pilihan": ["5", "4", "6"], "jwp": 0}, {"kind": "teks", "teks": "8 is 6 and ___ / 8 ialah 6 dan ___", "pilihan": ["2", "3", "1"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "4 tens and 2 ones = ___ / 4 puluh dan 2 sa = ___", "pilihan": ["42", "24", "6"], "jwp": 0}, {"kind": "teks", "teks": "Value of 9 in 91? / Apakah nilai 9 dalam 91?", "pilihan": ["90", "9", "1"], "jwp": 0}, {"kind": "susun", "kata": ["4", "3", "2", "1"], "teks": "Arrange in descending order. / Susun tertib menurun."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "25 + 4 = ?", "pilihan": ["29", "30", "28"], "jwp": 0}, {"kind": "teks", "teks": "7 + 3 = ?", "pilihan": ["10", "11", "9"], "jwp": 0}, {"kind": "teks", "teks": "6 + 2 = ?", "pilihan": ["8", "9", "7"], "jwp": 0}, {"kind": "teks", "teks": "10 + 6 = ?", "pilihan": ["16", "17", "15"], "jwp": 0}]}], [{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: 🐟🐟🐟🐟🐟  Group B: 🐟🐟 — Which has MORE? / Yang mana LEBIH banyak?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🎈🎈  Group B: 🎈🎈🎈🎈🎈🎈🎈 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐤🐤🐤  Group B: 🐤🐤🐤 — They are ___ / Mereka ___", "pilihan": ["Equal / Sama banyak", "More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "🍎🍎🍎🍎", "teks": "How many? / Berapa?", "pilihan": ["4", "5", "3"], "jwp": 0}, {"kind": "em", "em": "⭐⭐⭐⭐⭐⭐", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "em", "em": "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐", "teks": "How many? / Berapa?", "pilihan": ["12", "13", "11"], "jwp": 0}, {"kind": "em", "em": "🍇🍇🍇🍇", "teks": "How many? / Berapa?", "pilihan": ["4", "5", "3"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Write 11 in words. / Tulis 11 dalam perkataan.", "pilihan": ["Eleven / Sebelas", "Twelve / Dua belas", "Ten / Sepuluh"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'ten'? / Nombor manakah 'sepuluh'?", "pilihan": ["10", "1", "100"], "jwp": 0}, {"kind": "teks", "teks": "Write 15 in words. / Tulis 15 dalam perkataan.", "pilihan": ["Fifteen / Lima belas", "Fifty / Lima puluh", "Five / Lima"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "8 is 6 and ___ / 8 ialah 6 dan ___", "pilihan": ["2", "3", "1"], "jwp": 0}, {"kind": "teks", "teks": "10 is 5 and ___ / 10 ialah 5 dan ___", "pilihan": ["5", "4", "6"], "jwp": 0}, {"kind": "teks", "teks": "7 is 5 and ___ / 7 ialah 5 dan ___", "pilihan": ["2", "3", "1"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "Value of 9 in 91? / Apakah nilai 9 dalam 91?", "pilihan": ["90", "9", "1"], "jwp": 0}, {"kind": "teks", "teks": "In 58, digit 8 is in the ___ place. / Dalam 58, digit 8 berada di tempat ___.", "pilihan": ["Ones / Sa", "Tens / Puluh", "Hundreds / Ratus"], "jwp": 0}, {"kind": "susun", "kata": ["4", "3", "2", "1"], "teks": "Arrange in descending order. / Susun tertib menurun."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "10 + 6 = ?", "pilihan": ["16", "17", "15"], "jwp": 0}, {"kind": "teks", "teks": "4 + 3 = ?", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "teks", "teks": "3 + 6 = ?", "pilihan": ["9", "10", "8"], "jwp": 0}, {"kind": "teks", "teks": "12 + 5 = ?", "pilihan": ["17", "18", "16"], "jwp": 0}]}], [{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: 🐤🐤🐤🐤🐤🐤🐤  Group B: 🐤🐤🐤🐤 — Which has MORE? / Yang mana LEBIH banyak?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🍌🍌🍌  Group B: 🍌🍌🍌🍌🍌🍌🍌 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐤🐤🐤  Group B: 🐤🐤🐤 — They are ___ / Mereka ___", "pilihan": ["Equal / Sama banyak", "More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "⚽⚽⚽⚽⚽⚽", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "em", "em": "🎈🎈🎈🎈🎈🎈🎈🎈🎈", "teks": "How many? / Berapa?", "pilihan": ["9", "10", "8"], "jwp": 0}, {"kind": "em", "em": "🐤🐤🐤🐤🐤🐤🐤🐤🐤🐤🐤", "teks": "How many? / Berapa?", "pilihan": ["11", "12", "10"], "jwp": 0}, {"kind": "em", "em": "🎈🎈🎈🎈🎈🎈", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Write 15 in words. / Tulis 15 dalam perkataan.", "pilihan": ["Fifteen / Lima belas", "Fifty / Lima puluh", "Five / Lima"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'ten'? / Nombor manakah 'sepuluh'?", "pilihan": ["10", "1", "100"], "jwp": 0}, {"kind": "teks", "teks": "Write 11 in words. / Tulis 11 dalam perkataan.", "pilihan": ["Eleven / Sebelas", "Twelve / Dua belas", "Ten / Sepuluh"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "9 is 4 and ___ / 9 ialah 4 dan ___", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "teks", "teks": "10 is 5 and ___ / 10 ialah 5 dan ___", "pilihan": ["5", "4", "6"], "jwp": 0}, {"kind": "teks", "teks": "7 is 5 and ___ / 7 ialah 5 dan ___", "pilihan": ["2", "3", "1"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "Value of 9 in 91? / Apakah nilai 9 dalam 91?", "pilihan": ["90", "9", "1"], "jwp": 0}, {"kind": "teks", "teks": "In 35, digit 3 is in the ___ place. / Dalam 35, digit 3 berada di tempat ___.", "pilihan": ["Tens / Puluh", "Ones / Sa", "Hundreds / Ratus"], "jwp": 0}, {"kind": "susun", "kata": ["10", "20", "30", "40"], "teks": "Arrange in ascending order. / Susun tertib menaik."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "6 + 2 = ?", "pilihan": ["8", "9", "7"], "jwp": 0}, {"kind": "teks", "teks": "20 + 30 = ?", "pilihan": ["50", "51", "49"], "jwp": 0}, {"kind": "teks", "teks": "4 + 3 = ?", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "teks", "teks": "10 + 6 = ?", "pilihan": ["16", "17", "15"], "jwp": 0}]}], [{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: 🐤🐤🐤  Group B: 🐤🐤🐤🐤🐤🐤🐤 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🍌🍌🍌🍌🍌  Group B: 🍌🍌🍌🍌🍌🍌🍌 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "em", "em": "🍌🍌🍌🍌🍌🍌", "teks": "Is this more or fewer than 3? / Lebih atau kurang dari 3?", "pilihan": ["More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "🍎🍎🍎🍎🍎🍎", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "em", "em": "🐤🐤🐤🐤🐤🐤🐤🐤🐤", "teks": "How many? / Berapa?", "pilihan": ["9", "10", "8"], "jwp": 0}, {"kind": "em", "em": "🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝", "teks": "How many? / Berapa?", "pilihan": ["12", "13", "11"], "jwp": 0}, {"kind": "em", "em": "🍌🍌🍌🍌", "teks": "How many? / Berapa?", "pilihan": ["4", "5", "3"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Which number is 'ten'? / Nombor manakah 'sepuluh'?", "pilihan": ["10", "1", "100"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'nineteen'? / Nombor manakah 'sembilan belas'?", "pilihan": ["19", "90", "9"], "jwp": 0}, {"kind": "teks", "teks": "Write 11 in words. / Tulis 11 dalam perkataan.", "pilihan": ["Eleven / Sebelas", "Twelve / Dua belas", "Ten / Sepuluh"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "7 is 5 and ___ / 7 ialah 5 dan ___", "pilihan": ["2", "3", "1"], "jwp": 0}, {"kind": "teks", "teks": "10 is 5 and ___ / 10 ialah 5 dan ___", "pilihan": ["5", "4", "6"], "jwp": 0}, {"kind": "teks", "teks": "9 is 4 and ___ / 9 ialah 4 dan ___", "pilihan": ["5", "6", "4"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "4 tens and 2 ones = ___ / 4 puluh dan 2 sa = ___", "pilihan": ["42", "24", "6"], "jwp": 0}, {"kind": "teks", "teks": "4 tens and 2 ones = ___ / 4 puluh dan 2 sa = ___", "pilihan": ["42", "24", "6"], "jwp": 0}, {"kind": "susun", "kata": ["5", "4", "3", "2"], "teks": "Arrange in descending order. / Susun tertib menurun."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "25 + 4 = ?", "pilihan": ["29", "30", "28"], "jwp": 0}, {"kind": "teks", "teks": "10 + 6 = ?", "pilihan": ["16", "17", "15"], "jwp": 0}, {"kind": "teks", "teks": "12 + 5 = ?", "pilihan": ["17", "18", "16"], "jwp": 0}, {"kind": "teks", "teks": "6 + 2 = ?", "pilihan": ["8", "9", "7"], "jwp": 0}]}], [{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: 🐤🐤  Group B: 🐤🐤🐤🐤🐤🐤🐤 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🍇🍇  Group B: 🍇🍇🍇🍇🍇 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "em", "em": "🌸🌸🌸🌸🌸🌸", "teks": "Is this more or fewer than 3? / Lebih atau kurang dari 3?", "pilihan": ["More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "🌸🌸🌸🌸🌸🌸", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "em", "em": "🐟🐟🐟🐟🐟🐟🐟🐟🐟", "teks": "How many? / Berapa?", "pilihan": ["9", "10", "8"], "jwp": 0}, {"kind": "em", "em": "🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇🍇", "teks": "How many? / Berapa?", "pilihan": ["11", "12", "10"], "jwp": 0}, {"kind": "em", "em": "⚽⚽⚽⚽⚽⚽", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Which number is 'ten'? / Nombor manakah 'sepuluh'?", "pilihan": ["10", "1", "100"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'nineteen'? / Nombor manakah 'sembilan belas'?", "pilihan": ["19", "90", "9"], "jwp": 0}, {"kind": "teks", "teks": "Write 6 in words. / Tulis 6 dalam perkataan.", "pilihan": ["Six / Enam", "Sixteen / Enam belas", "Sixty / Enam puluh"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "10 is 7 and ___ / 10 ialah 7 dan ___", "pilihan": ["3", "2", "4"], "jwp": 0}, {"kind": "teks", "teks": "6 is 3 and ___ / 6 ialah 3 dan ___", "pilihan": ["3", "2", "4"], "jwp": 0}, {"kind": "teks", "teks": "7 is 5 and ___ / 7 ialah 5 dan ___", "pilihan": ["2", "3", "1"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "In 35, digit 3 is in the ___ place. / Dalam 35, digit 3 berada di tempat ___.", "pilihan": ["Tens / Puluh", "Ones / Sa", "Hundreds / Ratus"], "jwp": 0}, {"kind": "teks", "teks": "In 58, digit 8 is in the ___ place. / Dalam 58, digit 8 berada di tempat ___.", "pilihan": ["Ones / Sa", "Tens / Puluh", "Hundreds / Ratus"], "jwp": 0}, {"kind": "susun", "kata": ["40", "30", "20", "10"], "teks": "Arrange in descending order. / Susun tertib menurun."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "4 + 3 = ?", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "teks", "teks": "12 + 5 = ?", "pilihan": ["17", "18", "16"], "jwp": 0}, {"kind": "teks", "teks": "7 + 3 = ?", "pilihan": ["10", "11", "9"], "jwp": 0}, {"kind": "teks", "teks": "25 + 4 = ?", "pilihan": ["29", "30", "28"], "jwp": 0}]}], [{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: 🍎🍎🍎🍎  Group B: 🍎🍎🍎🍎🍎 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: ⚽⚽⚽⚽⚽⚽  Group B: ⚽⚽⚽⚽ — Which has MORE? / Yang mana LEBIH banyak?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐤🐤🐤  Group B: 🐤🐤🐤 — They are ___ / Mereka ___", "pilihan": ["Equal / Sama banyak", "More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "🍌🍌🍌🍌", "teks": "How many? / Berapa?", "pilihan": ["4", "5", "3"], "jwp": 0}, {"kind": "em", "em": "🎈🎈🎈🎈🎈🎈", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "em", "em": "🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈🎈", "teks": "How many? / Berapa?", "pilihan": ["13", "14", "12"], "jwp": 0}, {"kind": "em", "em": "🍇🍇🍇🍇🍇🍇", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Which number is 'ten'? / Nombor manakah 'sepuluh'?", "pilihan": ["10", "1", "100"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'nineteen'? / Nombor manakah 'sembilan belas'?", "pilihan": ["19", "90", "9"], "jwp": 0}, {"kind": "teks", "teks": "Write 11 in words. / Tulis 11 dalam perkataan.", "pilihan": ["Eleven / Sebelas", "Twelve / Dua belas", "Ten / Sepuluh"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "6 is 3 and ___ / 6 ialah 3 dan ___", "pilihan": ["3", "2", "4"], "jwp": 0}, {"kind": "teks", "teks": "9 is 4 and ___ / 9 ialah 4 dan ___", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "teks", "teks": "10 is 7 and ___ / 10 ialah 7 dan ___", "pilihan": ["3", "2", "4"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "4 tens and 2 ones = ___ / 4 puluh dan 2 sa = ___", "pilihan": ["42", "24", "6"], "jwp": 0}, {"kind": "teks", "teks": "In 58, digit 8 is in the ___ place. / Dalam 58, digit 8 berada di tempat ___.", "pilihan": ["Ones / Sa", "Tens / Puluh", "Hundreds / Ratus"], "jwp": 0}, {"kind": "susun", "kata": ["1", "2", "3", "4"], "teks": "Arrange in ascending order. / Susun tertib menaik."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "6 + 2 = ?", "pilihan": ["8", "9", "7"], "jwp": 0}, {"kind": "teks", "teks": "20 + 30 = ?", "pilihan": ["50", "51", "49"], "jwp": 0}, {"kind": "teks", "teks": "4 + 3 = ?", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "teks", "teks": "25 + 4 = ?", "pilihan": ["29", "30", "28"], "jwp": 0}]}], [{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: 🎈🎈🎈🎈  Group B: 🎈🎈 — Which has MORE? / Yang mana LEBIH banyak?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐝🐝🐝🐝🐝🐝  Group B: 🐝🐝🐝🐝 — Which has MORE? / Yang mana LEBIH banyak?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "em", "em": "🍇🍇🍇🍇🍇🍇", "teks": "Is this more or fewer than 3? / Lebih atau kurang dari 3?", "pilihan": ["More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "🐟🐟🐟🐟", "teks": "How many? / Berapa?", "pilihan": ["4", "5", "3"], "jwp": 0}, {"kind": "em", "em": "🍇🍇🍇🍇🍇🍇", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "em", "em": "🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝🐝", "teks": "How many? / Berapa?", "pilihan": ["12", "13", "11"], "jwp": 0}, {"kind": "em", "em": "🌸🌸🌸", "teks": "How many? / Berapa?", "pilihan": ["3", "4", "2"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Which number is 'ten'? / Nombor manakah 'sepuluh'?", "pilihan": ["10", "1", "100"], "jwp": 0}, {"kind": "teks", "teks": "Write 11 in words. / Tulis 11 dalam perkataan.", "pilihan": ["Eleven / Sebelas", "Twelve / Dua belas", "Ten / Sepuluh"], "jwp": 0}, {"kind": "teks", "teks": "Write 6 in words. / Tulis 6 dalam perkataan.", "pilihan": ["Six / Enam", "Sixteen / Enam belas", "Sixty / Enam puluh"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "6 is 3 and ___ / 6 ialah 3 dan ___", "pilihan": ["3", "2", "4"], "jwp": 0}, {"kind": "teks", "teks": "9 is 4 and ___ / 9 ialah 4 dan ___", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "teks", "teks": "7 is 5 and ___ / 7 ialah 5 dan ___", "pilihan": ["2", "3", "1"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "4 tens and 2 ones = ___ / 4 puluh dan 2 sa = ___", "pilihan": ["42", "24", "6"], "jwp": 0}, {"kind": "teks", "teks": "In 35, digit 3 is in the ___ place. / Dalam 35, digit 3 berada di tempat ___.", "pilihan": ["Tens / Puluh", "Ones / Sa", "Hundreds / Ratus"], "jwp": 0}, {"kind": "susun", "kata": ["10", "20", "30", "40"], "teks": "Arrange in ascending order. / Susun tertib menaik."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "40 + 5 = ?", "pilihan": ["45", "46", "44"], "jwp": 0}, {"kind": "teks", "teks": "12 + 5 = ?", "pilihan": ["17", "18", "16"], "jwp": 0}, {"kind": "teks", "teks": "4 + 3 = ?", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "teks", "teks": "10 + 6 = ?", "pilihan": ["16", "17", "15"], "jwp": 0}]}], [{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: 🐟🐟🐟🐟  Group B: 🐟🐟🐟🐟🐟🐟 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐝🐝🐝  Group B: 🐝🐝🐝🐝🐝🐝 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐤🐤🐤  Group B: 🐤🐤🐤 — They are ___ / Mereka ___", "pilihan": ["Equal / Sama banyak", "More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "🐟🐟🐟🐟🐟", "teks": "How many? / Berapa?", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "em", "em": "⚽⚽⚽⚽⚽⚽⚽⚽⚽⚽", "teks": "How many? / Berapa?", "pilihan": ["10", "11", "9"], "jwp": 0}, {"kind": "em", "em": "🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟🐟", "teks": "How many? / Berapa?", "pilihan": ["12", "13", "11"], "jwp": 0}, {"kind": "em", "em": "🍎🍎🍎🍎🍎", "teks": "How many? / Berapa?", "pilihan": ["5", "6", "4"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Which number is 'nineteen'? / Nombor manakah 'sembilan belas'?", "pilihan": ["19", "90", "9"], "jwp": 0}, {"kind": "teks", "teks": "Write 15 in words. / Tulis 15 dalam perkataan.", "pilihan": ["Fifteen / Lima belas", "Fifty / Lima puluh", "Five / Lima"], "jwp": 0}, {"kind": "teks", "teks": "Write 6 in words. / Tulis 6 dalam perkataan.", "pilihan": ["Six / Enam", "Sixteen / Enam belas", "Sixty / Enam puluh"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "9 is 4 and ___ / 9 ialah 4 dan ___", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "teks", "teks": "8 is 6 and ___ / 8 ialah 6 dan ___", "pilihan": ["2", "3", "1"], "jwp": 0}, {"kind": "teks", "teks": "10 is 5 and ___ / 10 ialah 5 dan ___", "pilihan": ["5", "4", "6"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "In 58, digit 8 is in the ___ place. / Dalam 58, digit 8 berada di tempat ___.", "pilihan": ["Ones / Sa", "Tens / Puluh", "Hundreds / Ratus"], "jwp": 0}, {"kind": "teks", "teks": "In 58, digit 8 is in the ___ place. / Dalam 58, digit 8 berada di tempat ___.", "pilihan": ["Ones / Sa", "Tens / Puluh", "Hundreds / Ratus"], "jwp": 0}, {"kind": "susun", "kata": ["20", "30", "40", "50"], "teks": "Arrange in ascending order. / Susun tertib menaik."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "4 + 3 = ?", "pilihan": ["7", "8", "6"], "jwp": 0}, {"kind": "teks", "teks": "10 + 6 = ?", "pilihan": ["16", "17", "15"], "jwp": 0}, {"kind": "teks", "teks": "25 + 4 = ?", "pilihan": ["29", "30", "28"], "jwp": 0}, {"kind": "teks", "teks": "5 + 4 = ?", "pilihan": ["9", "10", "8"], "jwp": 0}]}], [{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: 🐤🐤  Group B: 🐤🐤🐤🐤 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🍌🍌  Group B: 🍌🍌🍌🍌🍌 — Which has FEWER? / Yang mana KURANG?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "em", "em": "🐟🐟🐟🐟🐟🐟", "teks": "Is this more or fewer than 3? / Lebih atau kurang dari 3?", "pilihan": ["More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "🍌🍌🍌", "teks": "How many? / Berapa?", "pilihan": ["3", "4", "2"], "jwp": 0}, {"kind": "em", "em": "⚽⚽⚽⚽⚽⚽", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "em", "em": "🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎🍎", "teks": "How many? / Berapa?", "pilihan": ["13", "14", "12"], "jwp": 0}, {"kind": "em", "em": "🍇🍇🍇🍇🍇", "teks": "How many? / Berapa?", "pilihan": ["5", "6", "4"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Write 11 in words. / Tulis 11 dalam perkataan.", "pilihan": ["Eleven / Sebelas", "Twelve / Dua belas", "Ten / Sepuluh"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'nineteen'? / Nombor manakah 'sembilan belas'?", "pilihan": ["19", "90", "9"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'ten'? / Nombor manakah 'sepuluh'?", "pilihan": ["10", "1", "100"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "10 is 5 and ___ / 10 ialah 5 dan ___", "pilihan": ["5", "4", "6"], "jwp": 0}, {"kind": "teks", "teks": "8 is 6 and ___ / 8 ialah 6 dan ___", "pilihan": ["2", "3", "1"], "jwp": 0}, {"kind": "teks", "teks": "9 is 4 and ___ / 9 ialah 4 dan ___", "pilihan": ["5", "6", "4"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "Value of 9 in 91? / Apakah nilai 9 dalam 91?", "pilihan": ["90", "9", "1"], "jwp": 0}, {"kind": "teks", "teks": "Value of 9 in 91? / Apakah nilai 9 dalam 91?", "pilihan": ["90", "9", "1"], "jwp": 0}, {"kind": "susun", "kata": ["40", "30", "20", "10"], "teks": "Arrange in descending order. / Susun tertib menurun."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "12 + 5 = ?", "pilihan": ["17", "18", "16"], "jwp": 0}, {"kind": "teks", "teks": "6 + 2 = ?", "pilihan": ["8", "9", "7"], "jwp": 0}, {"kind": "teks", "teks": "40 + 5 = ?", "pilihan": ["45", "46", "44"], "jwp": 0}, {"kind": "teks", "teks": "7 + 3 = ?", "pilihan": ["10", "11", "9"], "jwp": 0}]}], [{"bahagian": "More/Less & Many/Few / Lebih, Kurang & Banyak, Sedikit", "soalan": [{"kind": "teks", "teks": "Group A: 🐟🐟🐟🐟🐟🐟🐟  Group B: 🐟🐟🐟 — Which has MORE? / Yang mana LEBIH banyak?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐝🐝🐝🐝🐝🐝  Group B: 🐝🐝 — Which has MORE? / Yang mana LEBIH banyak?", "pilihan": ["Group A / Kumpulan A", "Group B / Kumpulan B"], "jwp": 0}, {"kind": "teks", "teks": "Group A: 🐤🐤🐤  Group B: 🐤🐤🐤 — They are ___ / Mereka ___", "pilihan": ["Equal / Sama banyak", "More / Lebih", "Fewer / Kurang"], "jwp": 0}]}, {"bahagian": "Counting / Membilang", "soalan": [{"kind": "em", "em": "🎈🎈🎈🎈🎈", "teks": "How many? / Berapa?", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "em", "em": "🍎🍎🍎🍎🍎🍎", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}, {"kind": "em", "em": "🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸🌸", "teks": "How many? / Berapa?", "pilihan": ["12", "13", "11"], "jwp": 0}, {"kind": "em", "em": "🐝🐝🐝🐝🐝🐝", "teks": "How many? / Berapa?", "pilihan": ["6", "7", "5"], "jwp": 0}]}, {"bahagian": "Number Names / Nama Nombor", "soalan": [{"kind": "teks", "teks": "Which number is 'nineteen'? / Nombor manakah 'sembilan belas'?", "pilihan": ["19", "90", "9"], "jwp": 0}, {"kind": "teks", "teks": "Write 15 in words. / Tulis 15 dalam perkataan.", "pilihan": ["Fifteen / Lima belas", "Fifty / Lima puluh", "Five / Lima"], "jwp": 0}, {"kind": "teks", "teks": "Which number is 'ten'? / Nombor manakah 'sepuluh'?", "pilihan": ["10", "1", "100"], "jwp": 0}]}, {"bahagian": "Number Combinations / Kombinasi Nombor", "soalan": [{"kind": "teks", "teks": "9 is 4 and ___ / 9 ialah 4 dan ___", "pilihan": ["5", "6", "4"], "jwp": 0}, {"kind": "teks", "teks": "10 is 5 and ___ / 10 ialah 5 dan ___", "pilihan": ["5", "4", "6"], "jwp": 0}, {"kind": "teks", "teks": "6 is 3 and ___ / 6 ialah 3 dan ___", "pilihan": ["3", "2", "4"], "jwp": 0}]}, {"bahagian": "Place Value & Order / Nilai Tempat & Tertib", "soalan": [{"kind": "teks", "teks": "Value of 7 in 76? / Apakah nilai 7 dalam 76?", "pilihan": ["70", "7", "6"], "jwp": 0}, {"kind": "teks", "teks": "4 tens and 2 ones = ___ / 4 puluh dan 2 sa = ___", "pilihan": ["42", "24", "6"], "jwp": 0}, {"kind": "susun", "kata": ["4", "3", "2", "1"], "teks": "Arrange in descending order. / Susun tertib menurun."}]}, {"bahagian": "Addition / Tambah", "soalan": [{"kind": "teks", "teks": "25 + 4 = ?", "pilihan": ["29", "30", "28"], "jwp": 0}, {"kind": "teks", "teks": "3 + 6 = ?", "pilihan": ["9", "10", "8"], "jwp": 0}, {"kind": "teks", "teks": "12 + 5 = ?", "pilihan": ["17", "18", "16"], "jwp": 0}, {"kind": "teks", "teks": "40 + 5 = ?", "pilihan": ["45", "46", "44"], "jwp": 0}]}]];
+'use strict';
+
+/* DATA and MODUL_SETS are injected before this script. */
+
+/* ---------- Persistence ---------- */
+var LS_REKOD = 'mt_t1_rekod', LS_BUNYI = 'mt_t1_bunyi';
+function loadRekod(){ try { return JSON.parse(localStorage.getItem(LS_REKOD)) || {}; } catch (e) { return {}; } }
+function saveRekod(r){ try { localStorage.setItem(LS_REKOD, JSON.stringify(r)); } catch (e) {} }
+var rekod = loadRekod();
+var bunyiOn = (function(){ try { var v = localStorage.getItem(LS_BUNYI); return v === null ? true : v === '1'; } catch (e) { return true; } })();
+function saveBunyi(){ try { localStorage.setItem(LS_BUNYI, bunyiOn ? '1' : '0'); } catch (e) {} }
+
+/* ---------- Session ---------- */
+var sesi = {};
+var modulSetTerakhir = -1;
+
+/* ---------- Audio (WebAudio only) ---------- */
+var actx = null;
+function ac(){ if (!actx) { try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; } } return actx; }
+function tone(freq, start, dur, type, vol){
+  var c = ac(); if (!c) return;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine'; o.frequency.value = freq;
+  o.connect(g); g.connect(c.destination);
+  var t = c.currentTime + start;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.2, t + 0.02);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.start(t); o.stop(t + dur + 0.03);
+}
+function wake(){ var c = ac(); if (c && c.state === 'suspended') c.resume(); }
+function bunyiBetul(){ if (!bunyiOn) return; wake(); tone(660, 0, 0.13, 'sine', 0.25); tone(880, 0.1, 0.18, 'sine', 0.25); }
+function bunyiSalah(){ if (!bunyiOn) return; wake(); tone(240, 0, 0.2, 'sawtooth', 0.16); tone(180, 0.13, 0.22, 'sawtooth', 0.14); }
+function fanfare(){ if (!bunyiOn) return; wake(); var n = [523, 659, 784, 1047]; for (var i = 0; i < n.length; i++){ tone(n[i], i * 0.13, 0.24, 'triangle', 0.25); } tone(1047, 0.56, 0.45, 'triangle', 0.22); }
+
+/* ---------- Helpers ---------- */
+function shuffle(a){ a = a.slice(); for (var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function bil(s){ s = esc(s); var i = s.indexOf(' / '); return (i < 0) ? s : s.slice(0, i) + ' <span class="bm">/ ' + s.slice(i + 3) + '</span>'; }
+function elBil(tag, cls, s){ var e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = bil(s); return e; }
+function byId(id){ return document.getElementById(id); }
+function show(id){ var s = document.querySelectorAll('.skrin'); for (var i = 0; i < s.length; i++) s[i].classList.remove('aktif'); byId(id).classList.add('aktif'); window.scrollTo(0, 0); }
+function prep(q, arahan){ var c = {}; for (var k in q) c[k] = q[k]; c._arahan = arahan || ''; return c; }
+function lookupLat(id){ var found = null; DATA.forEach(function(t){ t.units.forEach(function(u){ u.latihan.forEach(function(l){ if (l.id === id) found = l; }); }); }); return found; }
+function semuaSoalan(){ var all = []; DATA.forEach(function(t){ t.units.forEach(function(u){ u.latihan.forEach(function(l){ l.soalan.forEach(function(q){ all.push(prep(q, l.arahan)); }); }); }); }); return all; }
+
+/* ---------- Sound button sync ---------- */
+function syncBunyiBtn(){ var els = document.querySelectorAll('[data-bunyi]'); for (var i = 0; i < els.length; i++){ els[i].textContent = bunyiOn ? '🔊' : '🔇'; els[i].setAttribute('aria-label', bunyiOn ? 'Sound on / Bunyi buka' : 'Sound off / Bunyi tutup'); } }
+function toggleBunyi(){ bunyiOn = !bunyiOn; saveBunyi(); syncBunyiBtn(); if (bunyiOn) bunyiBetul(); }
+
+/* ---------- Pilih (choose) screen ---------- */
+var pilihan_set = {};
+function renderPilih(){
+  var host = byId('senaraiTema'); host.innerHTML = ''; pilihan_set = {};
+  DATA.forEach(function(tema, ti){
+    var wrap = el('div', 'tema');
+    var head = el('button', 'tema-head'); head.type = 'button';
+    head.innerHTML = '<span class="tema-emoji">' + tema.emoji + '</span><span class="tema-nama">' + bil(tema.nama) + '</span><span class="chev">▾</span>';
+    var body = el('div', 'tema-body');
+    if (ti !== 0) body.style.display = 'none'; else head.classList.add('buka');
+    head.onclick = (function(b, h){ return function(){ var open = b.style.display !== 'none'; b.style.display = open ? 'none' : 'block'; h.classList.toggle('buka', !open); }; })(body, head);
+    tema.units.forEach(function(unit){
+      body.appendChild(elBil('div', 'unit-nama', unit.nama));
+      var grid = el('div', 'kad-grid');
+      unit.latihan.forEach(function(lat){
+        var kad = el('button', 'kad'); kad.type = 'button'; kad.dataset.id = lat.id;
+        var best = rekod[lat.id] || 0, jum = lat.soalan.length;
+        kad.innerHTML = '<span class="kad-ikon">' + lat.ikon + '</span><span class="kad-tajuk">' + bil(lat.tajuk) + '</span>' + (best > 0 ? '<span class="kad-best">★ ' + best + '/' + jum + '</span>' : '');
+        kad.onclick = (function(l, k){ return function(){ if (pilihan_set[l.id]){ delete pilihan_set[l.id]; k.classList.remove('pilih'); } else { pilihan_set[l.id] = l; k.classList.add('pilih'); } updateBar(); }; })(lat, kad);
+        grid.appendChild(kad);
+      });
+      body.appendChild(grid);
+    });
+    wrap.appendChild(head); wrap.appendChild(body); host.appendChild(wrap);
+  });
+  updateBar(); show('skrinPilih');
+}
+function updateBar(){
+  var ids = Object.keys(pilihan_set), bar = byId('barMula'), btn = byId('btnMulaPilih');
+  if (ids.length > 0){ bar.classList.add('show'); btn.innerHTML = bil('Start (' + ids.length + ') / Mula (' + ids.length + ')'); }
+  else bar.classList.remove('show');
+}
+function mulaPilihan(){
+  var ids = Object.keys(pilihan_set); if (ids.length === 0) return;
+  var capIds = ids.slice();
+  var key = ids.length === 1 ? ids[0] : 'combo';
+  var tajuk = ids.length === 1 ? pilihan_set[ids[0]].tajuk : (ids.length + ' Exercises / Latihan');
+  var replay = function(){
+    var s = []; capIds.forEach(function(id){ var l = lookupLat(id); if (l) l.soalan.forEach(function(q){ s.push(prep(q, l.arahan)); }); });
+    mulaSesi(shuffle(s), key, tajuk, replay);
+  };
+  replay();
+}
+
+/* ---------- Module review (10 random sets) ---------- */
+function mulaModul(){
+  var idx; do { idx = Math.floor(Math.random() * MODUL_SETS.length); } while (MODUL_SETS.length > 1 && idx === modulSetTerakhir);
+  modulSetTerakhir = idx;
+  var set = MODUL_SETS[idx], soalan = [];
+  set.forEach(function(bhg, bi){
+    bhg.soalan.forEach(function(q){
+      var lab = 'Set ' + (idx + 1) + '/' + MODUL_SETS.length + ' · Bahagian ' + String.fromCharCode(65 + bi) + ' · ' + bhg.bahagian;
+      soalan.push(prep(q, lab));
+    });
+  });
+  mulaSesi(soalan, 'modul', 'Module Review · Set ' + (idx + 1), mulaModul);
+}
+
+/* ---------- Quick practice (10 mixed) ---------- */
+function mulaPantas(){ mulaSesi(shuffle(semuaSoalan()).slice(0, 10), 'pantas', 'Quick Practice / Latihan Pantas', mulaPantas); }
+
+/* ---------- Session run ---------- */
+function mulaSesi(soalan, key, tajuk, replayFn){
+  sesi = { soalan: soalan, idx: 0, betul: 0, key: key, tajuk: tajuk, replay: replayFn };
+  byId('latTajuk').innerHTML = bil(tajuk);
+  show('skrinLatihan'); syncBunyiBtn(); renderSoalan();
+}
+function renderSoalan(){
+  var q = sesi.soalan[sesi.idx], host = byId('soalanHost'); host.innerHTML = '';
+  var total = sesi.soalan.length;
+  byId('progFill').style.width = Math.round(sesi.idx / total * 100) + '%';
+  byId('progTeks').textContent = (sesi.idx + 1) + ' / ' + total;
+  byId('biTeks').textContent = '⭐ ' + sesi.betul;
+  if (q._arahan) host.appendChild(elBil('div', 'arahan', q._arahan));
+  var m = byId('maklum'); m.textContent = ''; m.className = 'maklum';
+  var nb = byId('btnSeterusnya'); nb.style.visibility = 'hidden';
+  nb.innerHTML = bil((sesi.idx === total - 1) ? 'Finish / Tamat' : 'Next / Seterusnya ›');
+  if (q.kind === 'teks') renderPilihanQ(host, q, null);
+  else if (q.kind === 'em') renderPilihanQ(host, q, q.em);
+  else if (q.kind === 'kata') renderKata(host, q);
+  else if (q.kind === 'padan') renderPadan(host, q);
+  else if (q.kind === 'susun') renderSusun(host, q);
+}
+function optionButtons(host, q, correctText){
+  var box = el('div', 'pilihan'); var opts = shuffle(q.pilihan); var locked = false;
+  opts.forEach(function(opt){
+    var b = elBil('button', 'opsyen', opt); b.type = 'button';
+    b.onclick = function(){
+      if (locked) return; locked = true;
+      var ok = (opt === correctText);
+      var all = box.querySelectorAll('.opsyen');
+      for (var i = 0; i < all.length; i++){ all[i].disabled = true; if (all[i].textContent === correctText) all[i].classList.add('betul'); }
+      if (!ok) b.classList.add('salah');
+      selesaiSoalan(ok);
+    };
+    box.appendChild(b);
+  });
+  host.appendChild(box);
+}
+function renderPilihanQ(host, q, emoji){
+  if (emoji) host.appendChild(el('div', 'emoji-besar', emoji));
+  if (q.teks) host.appendChild(elBil('div', 'soalan-teks', q.teks));
+  optionButtons(host, q, q.pilihan[q.jwp]);
+}
+function renderKata(host, q){
+  if (q.em) host.appendChild(el('div', 'emoji-besar', q.em));
+  host.appendChild(el('div', 'kata-papar', q.kata.replace(/_/g, '?')));
+  if (q.teks) host.appendChild(elBil('div', 'soalan-teks', q.teks));
+  optionButtons(host, q, q.pilihan[q.jwp]);
+}
+function renderPadan(host, q){
+  if (q.teks) host.appendChild(elBil('div', 'soalan-teks', q.teks));
+  var area = el('div', 'padan-area'), kiri = el('div', 'padan-kol'), kanan = el('div', 'padan-kol');
+  var pairs = q.pairs, matched = 0, wrong = 0, selLeft = null;
+  pairs.forEach(function(p){
+    var lb = el('button', 'padan-item', p.gambar); lb.type = 'button'; lb.dataset.j = p.j;
+    lb.onclick = function(){ if (lb.classList.contains('match')) return; if (selLeft) selLeft.classList.remove('sel'); selLeft = lb; lb.classList.add('sel'); };
+    kiri.appendChild(lb);
+  });
+  shuffle(pairs.map(function(p){ return p.j; })).forEach(function(lab){
+    var rb = elBil('button', 'padan-item', lab); rb.type = 'button';
+    rb.onclick = function(){
+      if (rb.classList.contains('match') || !selLeft) return;
+      if (selLeft.dataset.j === lab){
+        selLeft.classList.add('match'); selLeft.classList.remove('sel'); rb.classList.add('match'); selLeft = null; matched++;
+        if (matched === pairs.length) selesaiSoalan(wrong === 0);
+      } else { wrong++; bunyiSalah(); rb.classList.add('goyang'); setTimeout(function(){ rb.classList.remove('goyang'); }, 400); }
+    };
+    kanan.appendChild(rb);
+  });
+  area.appendChild(kiri); area.appendChild(kanan); host.appendChild(area);
+}
+function renderSusun(host, q){
+  if (q.em) host.appendChild(el('div', 'emoji-besar', q.em));
+  if (q.teks) host.appendChild(elBil('div', 'soalan-teks', q.teks));
+  var ans = el('div', 'susun-jawapan'); host.appendChild(ans);
+  var pool = el('div', 'susun-pool'); host.appendChild(pool);
+  var correct = q.kata, order = [], wrong = 0, done = false;
+  var reset = el('button', 'mini-reset', '↺ Clear / Padam'); reset.type = 'button';
+  reset.onclick = function(){ if (done) return; ans.innerHTML = ''; order = []; var us = pool.querySelectorAll('.guna'); for (var u = 0; u < us.length; u++) us[u].classList.remove('guna'); };
+  host.appendChild(reset);
+  shuffle(correct.map(function(_, i){ return i; })).forEach(function(oi){
+    var c = elBil('button', 'chip', correct[oi]); c.type = 'button';
+    c.onclick = function(){
+      if (done || c.classList.contains('guna')) return;
+      c.classList.add('guna'); order.push(oi);
+      ans.appendChild(elBil('div', 'chip in', correct[oi]));
+      if (order.length === correct.length){
+        var ok = true; for (var k = 0; k < correct.length; k++){ if (correct[order[k]] !== correct[k]){ ok = false; break; } }
+        if (ok){ done = true; var chips = ans.querySelectorAll('.chip'); for (var j = 0; j < chips.length; j++) chips[j].classList.add('betul'); selesaiSoalan(wrong === 0); }
+        else { wrong++; bunyiSalah(); ans.classList.add('goyang'); setTimeout(function(){ ans.classList.remove('goyang'); ans.innerHTML = ''; order = []; var us = pool.querySelectorAll('.guna'); for (var u = 0; u < us.length; u++) us[u].classList.remove('guna'); }, 550); }
+      }
+    };
+    pool.appendChild(c);
+  });
+}
+function pujian(){ var a = ['Great! / Hebat! 🎉', 'Correct! / Betul! ⭐', 'Well done! / Syabas! 👏', 'Excellent! / Cemerlang! 🌟', 'Awesome! / Mantap! 🚀']; return a[Math.floor(Math.random() * a.length)]; }
+function selesaiSoalan(ok){
+  if (ok){ sesi.betul++; bunyiBetul(); } else bunyiSalah();
+  byId('biTeks').textContent = '⭐ ' + sesi.betul;
+  var m = byId('maklum');
+  if (ok){ m.innerHTML = bil(pujian()); m.className = 'maklum ok'; }
+  else { m.innerHTML = bil('Almost! Keep going ✨ / Hampir! Teruskan ✨'); m.className = 'maklum no'; }
+  byId('btnSeterusnya').style.visibility = 'visible';
+}
+function seterusnya(){ sesi.idx++; if (sesi.idx >= sesi.soalan.length) renderTamat(); else renderSoalan(); }
+function renderTamat(){
+  var total = sesi.soalan.length, betul = sesi.betul, pct = total ? Math.round(betul / total * 100) : 0;
+  var bintang = pct >= 90 ? 3 : (pct >= 60 ? 2 : 1);
+  var lvlEmoji, lvlText;
+  if (pct === 100){ lvlEmoji = '🏆'; lvlText = 'Full Marks! / Markah Penuh!'; }
+  else if (pct >= 90){ lvlEmoji = '🏅'; lvlText = 'Excellent! / Cemerlang!'; }
+  else if (pct >= 60){ lvlEmoji = '🌟'; lvlText = 'Good! / Bagus!'; }
+  else { lvlEmoji = '🌱'; lvlText = "Let's Try Again! / Jom Cuba Lagi!"; }
+  var prev = rekod[sesi.key] || 0, baru = false;
+  if (betul > prev){ rekod[sesi.key] = betul; saveRekod(rekod); baru = true; }
+  var best = rekod[sesi.key] || betul;
+  byId('tamatEmoji').textContent = lvlEmoji;
+  byId('tamatTahap').innerHTML = bil(lvlText);
+  byId('tamatSkor').textContent = betul + ' / ' + total;
+  byId('tamatBintang').textContent = '⭐'.repeat(bintang) + '☆'.repeat(3 - bintang);
+  byId('tamatBest').innerHTML = bil('Best / Terbaik:') + ' ' + best + ' / ' + total;
+  byId('tamatRekod').style.display = baru ? 'block' : 'none';
+  byId('progFill').style.width = '100%';
+  if (pct === 100) fanfare(); else if (bintang === 3) bunyiBetul();
+  show('skrinTamat');
+}
+function cubaLagi(){ if (typeof sesi.replay === 'function') sesi.replay(); else renderPilih(); }
+
+/* ---------- Init ---------- */
+function init(){
+  syncBunyiBtn();
+  byId('btnPilih').onclick = renderPilih;
+  byId('btnModul').onclick = mulaModul;
+  byId('btnPantas').onclick = mulaPantas;
+  byId('btnMulaPilih').onclick = mulaPilihan;
+  byId('btnSeterusnya').onclick = seterusnya;
+  byId('btnCubaLagi').onclick = cubaLagi;
+  var menus = document.querySelectorAll('[data-menu]'); for (var i = 0; i < menus.length; i++) menus[i].onclick = function(){ show('skrinMula'); };
+  var bbtns = document.querySelectorAll('[data-bunyi]'); for (var j = 0; j < bbtns.length; j++) bbtns[j].onclick = toggleBunyi;
+  document.body.addEventListener('pointerdown', function once(){ wake(); document.body.removeEventListener('pointerdown', once); });
+  show('skrinMula');
+}
+init();
+
+</script>
+</body>
+</html>
