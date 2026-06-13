@@ -28,6 +28,15 @@ body::before{ content:"☀️"; position:fixed; top:10px; right:14px; font-size:
 .wrap{position:relative; z-index:1; max-width:760px; margin:0 auto; padding:14px 14px 90px;}
 h1,h2,h3,.f{font-family:'Fredoka',system-ui,sans-serif;}
 .bm{font-size:.8em; font-style:italic; opacity:.78; font-weight:600;}
+/* Dwibahasa bertindan: English utama (atas), BM kecil (bawah) */
+.en{display:block; line-height:1.2;}
+.bm-bawah{display:block; font-style:italic; font-weight:600; opacity:.7; line-height:1.15; margin-top:3px; font-size:.66em;}
+.soalan-teks .bm-bawah{font-size:14px;}
+.opsyen .bm-bawah{font-size:13px;}
+.arahan .bm-bawah{font-size:11px;}
+.chip .bm-bawah{font-size:11px;}
+.padan-item .bm-bawah{font-size:12px;}
+.maklum .bm-bawah{font-size:13px;}
 .skrin{display:none; animation:masuk .25s ease;}
 .skrin.aktif{display:block;}
 @keyframes masuk{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -202,6 +211,11 @@ h1,h2,h3,.f{font-family:'Fredoka',system-ui,sans-serif;}
     </div>
     <h2 class="tajuk-skrin">Choose Exercise <span class="bm">/ Pilih Latihan</span></h2>
     <div id="senaraiTema"></div>
+    <div id="barMula" class="bar-mula">
+      <div class="inner">
+        <button id="btnMulaPilih" class="btn-besar" type="button">Start <span class="bm">/ Mula</span></button>
+      </div>
+    </div>
   </section>
 
   <!-- ===== SKRIN LATIHAN ===== -->
@@ -290,6 +304,9 @@ function el(tag, cls, txt){ var e = document.createElement(tag); if (cls) e.clas
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function bil(s){ s = esc(s); var i = s.indexOf(' / '); return (i < 0) ? s : s.slice(0, i) + ' <span class="bm">/ ' + s.slice(i + 3) + '</span>'; }
 function elBil(tag, cls, s){ var e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = bil(s); return e; }
+/* Dwibahasa bertindan untuk soalan, arahan & jawapan (English atas, BM bawah) */
+function bilStack(s){ s = String(s); var i = s.indexOf(' / '); if (i < 0) return '<span class="en">' + esc(s) + '</span>'; return '<span class="en">' + esc(s.slice(0, i)) + '</span><span class="bm-bawah">' + esc(s.slice(i + 3)) + '</span>'; }
+function elBilStack(tag, cls, s){ var e = document.createElement(tag); if (cls) e.className = cls; e.innerHTML = bilStack(s); return e; }
 function byId(id){ return document.getElementById(id); }
 function show(id){ var s = document.querySelectorAll('.skrin'); for (var i = 0; i < s.length; i++) s[i].classList.remove('aktif'); byId(id).classList.add('aktif'); window.scrollTo(0, 0); }
 function prep(q, arahan){ var c = {}; for (var k in q) c[k] = q[k]; c._arahan = arahan || ''; return c; }
@@ -373,7 +390,7 @@ function renderSoalan(){
   byId('progFill').style.width = Math.round(sesi.idx / total * 100) + '%';
   byId('progTeks').textContent = (sesi.idx + 1) + ' / ' + total;
   byId('biTeks').textContent = '⭐ ' + sesi.betul;
-  if (q._arahan) host.appendChild(elBil('div', 'arahan', q._arahan));
+  if (q._arahan) host.appendChild(elBilStack('div', 'arahan', q._arahan));
   var m = byId('maklum'); m.textContent = ''; m.className = 'maklum';
   var nb = byId('btnSeterusnya'); nb.style.visibility = 'hidden';
   nb.innerHTML = bil((sesi.idx === total - 1) ? 'Finish / Tamat' : 'Next / Seterusnya ›');
@@ -386,12 +403,12 @@ function renderSoalan(){
 function optionButtons(host, q, correctText){
   var box = el('div', 'pilihan'); var opts = shuffle(q.pilihan); var locked = false;
   opts.forEach(function(opt){
-    var b = elBil('button', 'opsyen', opt); b.type = 'button';
+    var b = elBilStack('button', 'opsyen', opt); b.type = 'button'; b.dataset.opt = opt;
     b.onclick = function(){
       if (locked) return; locked = true;
       var ok = (opt === correctText);
       var all = box.querySelectorAll('.opsyen');
-      for (var i = 0; i < all.length; i++){ all[i].disabled = true; if (all[i].textContent === correctText) all[i].classList.add('betul'); }
+      for (var i = 0; i < all.length; i++){ all[i].disabled = true; if (all[i].dataset.opt === correctText) all[i].classList.add('betul'); }
       if (!ok) b.classList.add('salah');
       selesaiSoalan(ok);
     };
@@ -401,17 +418,17 @@ function optionButtons(host, q, correctText){
 }
 function renderPilihanQ(host, q, emoji){
   if (emoji) host.appendChild(el('div', 'emoji-besar', emoji));
-  if (q.teks) host.appendChild(elBil('div', 'soalan-teks', q.teks));
+  if (q.teks) host.appendChild(elBilStack('div', 'soalan-teks', q.teks));
   optionButtons(host, q, q.pilihan[q.jwp]);
 }
 function renderKata(host, q){
   if (q.em) host.appendChild(el('div', 'emoji-besar', q.em));
   host.appendChild(el('div', 'kata-papar', q.kata.replace(/_/g, '?')));
-  if (q.teks) host.appendChild(elBil('div', 'soalan-teks', q.teks));
+  if (q.teks) host.appendChild(elBilStack('div', 'soalan-teks', q.teks));
   optionButtons(host, q, q.pilihan[q.jwp]);
 }
 function renderPadan(host, q){
-  if (q.teks) host.appendChild(elBil('div', 'soalan-teks', q.teks));
+  if (q.teks) host.appendChild(elBilStack('div', 'soalan-teks', q.teks));
   var area = el('div', 'padan-area'), kiri = el('div', 'padan-kol'), kanan = el('div', 'padan-kol');
   var pairs = q.pairs, matched = 0, wrong = 0, selLeft = null;
   pairs.forEach(function(p){
@@ -420,7 +437,7 @@ function renderPadan(host, q){
     kiri.appendChild(lb);
   });
   shuffle(pairs.map(function(p){ return p.j; })).forEach(function(lab){
-    var rb = elBil('button', 'padan-item', lab); rb.type = 'button';
+    var rb = elBilStack('button', 'padan-item', lab); rb.type = 'button';
     rb.onclick = function(){
       if (rb.classList.contains('match') || !selLeft) return;
       if (selLeft.dataset.j === lab){
@@ -434,7 +451,7 @@ function renderPadan(host, q){
 }
 function renderSusun(host, q){
   if (q.em) host.appendChild(el('div', 'emoji-besar', q.em));
-  if (q.teks) host.appendChild(elBil('div', 'soalan-teks', q.teks));
+  if (q.teks) host.appendChild(elBilStack('div', 'soalan-teks', q.teks));
   var ans = el('div', 'susun-jawapan'); host.appendChild(ans);
   var pool = el('div', 'susun-pool'); host.appendChild(pool);
   var correct = q.kata, order = [], wrong = 0, done = false;
@@ -442,11 +459,11 @@ function renderSusun(host, q){
   reset.onclick = function(){ if (done) return; ans.innerHTML = ''; order = []; var us = pool.querySelectorAll('.guna'); for (var u = 0; u < us.length; u++) us[u].classList.remove('guna'); };
   host.appendChild(reset);
   shuffle(correct.map(function(_, i){ return i; })).forEach(function(oi){
-    var c = elBil('button', 'chip', correct[oi]); c.type = 'button';
+    var c = elBilStack('button', 'chip', correct[oi]); c.type = 'button';
     c.onclick = function(){
       if (done || c.classList.contains('guna')) return;
       c.classList.add('guna'); order.push(oi);
-      ans.appendChild(elBil('div', 'chip in', correct[oi]));
+      ans.appendChild(elBilStack('div', 'chip in', correct[oi]));
       if (order.length === correct.length){
         var ok = true; for (var k = 0; k < correct.length; k++){ if (correct[order[k]] !== correct[k]){ ok = false; break; } }
         if (ok){ done = true; var chips = ans.querySelectorAll('.chip'); for (var j = 0; j < chips.length; j++) chips[j].classList.add('betul'); selesaiSoalan(wrong === 0); }
@@ -491,13 +508,14 @@ function cubaLagi(){ if (typeof sesi.replay === 'function') sesi.replay(); else 
 
 /* ---------- Init ---------- */
 function init(){
+  function bind(id, fn){ var e = byId(id); if (e) e.onclick = fn; }
   syncBunyiBtn();
-  byId('btnPilih').onclick = renderPilih;
-  byId('btnModul').onclick = mulaModul;
-  byId('btnPantas').onclick = mulaPantas;
-  byId('btnMulaPilih').onclick = mulaPilihan;
-  byId('btnSeterusnya').onclick = seterusnya;
-  byId('btnCubaLagi').onclick = cubaLagi;
+  bind('btnPilih', renderPilih);
+  bind('btnModul', mulaModul);
+  bind('btnPantas', mulaPantas);
+  bind('btnMulaPilih', mulaPilihan);
+  bind('btnSeterusnya', seterusnya);
+  bind('btnCubaLagi', cubaLagi);
   var menus = document.querySelectorAll('[data-menu]'); for (var i = 0; i < menus.length; i++) menus[i].onclick = function(){ show('skrinMula'); };
   var bbtns = document.querySelectorAll('[data-bunyi]'); for (var j = 0; j < bbtns.length; j++) bbtns[j].onclick = toggleBunyi;
   document.body.addEventListener('pointerdown', function once(){ wake(); document.body.removeEventListener('pointerdown', once); });
